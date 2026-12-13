@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>Kiểm tra model 3D & shader</title>
+<style>body{margin:0;background:#2a2420;color:#eee;font:13px system-ui}#c{width:100vw;height:100vh;display:block}#i{position:fixed;top:10px;left:10px}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head><body><canvas id="c"></canvas><div id="i">Hàng trên: hạt uRoast 0 · 0.5 · 1 · 1.5 — Hàng dưới: quả tươi · quả khô · cây</div>
+<script type="module">
+import {THREE,createRenderer,addEnvironment,autoResize,loadAll,roastable,dryable} from './assets/js/coffee3d.js';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+const r=createRenderer(c),s=new THREE.Scene();addEnvironment(r,s,.9);
+const dl=new THREE.DirectionalLight('#ffe7c4',2.2);dl.position.set(2,3,2);s.add(dl);
+const cam=new THREE.PerspectiveCamera(30,1,.01,100);cam.position.set(0,0,5);autoResize(r,cam,c);
+new OrbitControls(cam,c);
+const M=await loadAll();
+[0,.5,1,1.5].forEach((v,k)=>{const m=M.bean.material.clone();roastable(m).uRoast.value=v;const o=new THREE.Mesh(M.bean.geometry,m);o.scale.setScalar(.6);o.position.set(-1.2+k*.8,.6,0);o.rotation.x=.9;s.add(o)});
+[0,1].forEach((v,k)=>{const m=M.cherry.material.clone();dryable(m).uDry.value=v;const o=new THREE.Mesh(M.cherry.geometry,m);o.scale.setScalar(.6);o.position.set(-1.2+k*.8,-.5,0);s.add(o)});
+const t=new THREE.Mesh(M.tree.geometry,M.tree.material);t.scale.setScalar(1.2);t.position.set(.9,-1.1,0);s.add(t);
+window.__ok=true;r.setAnimationLoop(tm=>{s.children.forEach(o=>{if(o.isMesh)o.rotation.y=tm/2000});r.render(s,cam)});
+</script></body></html>

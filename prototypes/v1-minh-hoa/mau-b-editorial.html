@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mẫu B — Editorial Organic · Alpha Coffee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f6f0e6;--paper2:#efe6d7;--ink:#2b1d14;--soft:#7a6656;--cherry:#a3302a;--leaf:#4f6b3a;--kraft:#c89b6d;--line:#e0d4c2}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:'Be Vietnam Pro',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.serif{font-family:'Playfair Display',Georgia,serif}
+a{color:inherit}
+.announce{background:var(--ink);color:var(--paper);font-size:12.5px;text-align:center;padding:9px;letter-spacing:.04em}
+header{position:sticky;top:0;z-index:40;background:rgba(246,240,230,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hwrap{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:16px 32px}
+.hwrap nav a{text-decoration:none;font-size:14px;margin-right:26px;color:var(--soft)}
+.hwrap nav a:hover{color:var(--ink)}
+.logo{font-family:'Playfair Display',serif;font-size:26px;letter-spacing:.02em}
+.logo em{color:var(--cherry)}
+.tools{justify-self:end;display:flex;gap:18px;align-items:center;font-size:14px}
+.cartbtn{all:unset;cursor:pointer;display:flex;gap:8px;align-items:center;padding:9px 16px;border:1px solid var(--ink);border-radius:30px;font-size:13.5px}
+.cartbtn b{background:var(--ink);color:var(--paper);border-radius:10px;padding:1px 7px;font-size:11.5px}
+
+.hero{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:64px 32px 80px}
+.kicker{font-size:12.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--leaf);font-weight:500}
+.hero h1{font-family:'Playfair Display',serif;font-weight:400;font-size:clamp(46px,6.2vw,92px);line-height:1.02;margin:22px 0 26px;letter-spacing:-.01em}
+.hero h1 em{color:var(--cherry)}
+.hero p{font-size:17px;line-height:1.75;color:var(--soft);max-width:500px}
+.ctas{display:flex;gap:14px;margin:34px 0 40px;flex-wrap:wrap}
+.btn{all:unset;cursor:pointer;padding:15px 28px;border-radius:40px;font-weight:500;font-size:14.5px;transition:transform .2s,background .2s}
+.btn.pri{background:var(--ink);color:var(--paper)}
+.btn.pri:hover{background:var(--cherry)}
+.btn.sec{border:1px solid var(--ink)}
+.btn:hover{transform:translateY(-2px)}
+.trust{display:flex;gap:30px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:24px}
+.trust div{font-size:13px;color:var(--soft)}
+.trust b{display:block;font-family:'Playfair Display',serif;font-size:24px;color:var(--ink);font-weight:600}
+.arch{aspect-ratio:4/5;border-radius:999px 999px 24px 24px;background:linear-gradient(180deg,#e7dcc7,#d8c6a8);position:relative;overflow:hidden}
+.arch svg{position:absolute;inset:0;width:100%;height:100%}
+.cherry{cursor:pointer;transition:transform .2s}
+.cherry:hover{transform:scale(1.12)}
+.tag{position:absolute;left:-18px;bottom:48px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 18px;box-shadow:0 18px 40px -20px rgba(43,29,20,.4);font-size:13px}
+.tag b{display:block;font-family:'Playfair Display',serif;font-size:18px}
+
+.marquee{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:18px 0;background:var(--paper2)}
+.marquee div{display:inline-block;animation:mq 40s linear infinite;font-family:'Playfair Display',serif;font-style:italic;font-size:24px;color:var(--soft)}
+.marquee span{margin:0 28px;color:var(--cherry);font-style:normal}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+.journey{max-width:1280px;margin:0 auto;padding:110px 32px}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:70px;flex-wrap:wrap}
+.sec-head h2{font-family:'Playfair Display',serif;font-weight:400;font-size:clamp(36px,4.5vw,62px);line-height:1.05}
+.sec-head h2 em{color:var(--cherry)}
+.sec-head p{max-width:420px;color:var(--soft);line-height:1.7}
+.jgrid{display:grid;grid-template-columns:1fr 1fr;gap:80px;position:relative}
+.sticky{position:sticky;top:110px;height:calc(100vh - 160px);max-height:620px}
+.frame{height:100%;border-radius:999px 999px 28px 28px;background:var(--paper2);border:1px solid var(--line);position:relative;overflow:hidden;display:grid;place-items:center}
+.frame .ill{position:absolute;inset:12% 10%;opacity:0;transform:scale(.94);transition:opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.frame .ill.on{opacity:1;transform:none}
+.frame .ill svg{width:100%;height:100%}
+.frame .big{position:absolute;bottom:18px;right:28px;font-family:'Playfair Display',serif;font-size:110px;line-height:1;color:rgba(43,29,20,.07)}
+.steps{position:relative;padding-left:36px}
+.track{position:absolute;left:0;top:8px;bottom:8px;width:2px;background:var(--line);border-radius:2px}
+.track i{position:absolute;left:0;top:0;width:100%;background:linear-gradient(#8a5a32,#3b2416);border-radius:2px}
+.track i::after{content:"";position:absolute;bottom:-6px;left:-4px;width:10px;height:13px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#3b2416}
+.step{min-height:62vh;padding:20px 0 60px;opacity:.35;transition:opacity .5s}
+.step.on{opacity:1}
+.step .n{font-size:12.5px;letter-spacing:.25em;color:var(--cherry);font-weight:600}
+.step h3{font-family:'Playfair Display',serif;font-weight:400;font-size:40px;margin:10px 0 2px}
+.step h4{font-weight:400;font-style:italic;color:var(--soft);font-family:'Playfair Display',serif;font-size:18px;margin-bottom:18px}
+.step p{line-height:1.85;color:#4d3b2e;font-size:16px;max-width:460px}
+.chip{display:inline-flex;gap:8px;align-items:center;margin-top:20px;padding:8px 14px;background:var(--paper2);border:1px solid var(--line);border-radius:30px;font-size:13px}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--leaf)}
+
+.shop{background:var(--paper2);border-top:1px solid var(--line);padding:110px 32px}
+.shop .in{max-width:1280px;margin:0 auto}
+.filters{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:34px;flex-wrap:wrap}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chips button{all:unset;cursor:pointer;padding:9px 18px;border:1px solid var(--line);border-radius:30px;font-size:13.5px;background:var(--paper);transition:.2s}
+.chips button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+select{font:inherit;font-size:13.5px;padding:9px 14px;border-radius:30px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.card{background:var(--paper);border-radius:22px;overflow:hidden;border:1px solid var(--line);transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.card:hover{transform:translateY(-6px);box-shadow:0 30px 50px -30px rgba(43,29,20,.45)}
+.card .pic{height:290px;display:grid;place-items:center;position:relative}
+.card .pic svg{height:230px;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.card:hover .pic svg{transform:translateY(-6px) rotate(-3deg)}
+.badge{position:absolute;top:16px;left:16px;background:var(--paper);border-radius:20px;padding:5px 12px;font-size:11.5px;font-weight:500}
+.body{padding:22px 22px 24px}
+.body .o{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
+.body h3{font-family:'Playfair Display',serif;font-weight:400;font-size:26px;margin:6px 0 12px}
+.tn{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tn span{font-size:12px;padding:4px 10px;border-radius:20px;background:var(--paper2)}
+.rm{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--soft);margin-bottom:18px}
+.rm .b{flex:1;height:6px;border-radius:6px;background:linear-gradient(90deg,#c9a35a,#8a5a32,#3b2416);position:relative}
+.rm .b i{position:absolute;top:-4px;width:14px;height:14px;border-radius:50%;background:var(--paper);border:3px solid var(--ink);transform:translateX(-50%)}
+.sizes{display:flex;gap:8px;margin-bottom:18px}
+.sizes button{all:unset;cursor:pointer;flex:1;text-align:center;padding:8px 0;border:1px solid var(--line);border-radius:10px;font-size:13px}
+.sizes button.on{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.row{display:flex;justify-content:space-between;align-items:center}
+.row .p{font-family:'Playfair Display',serif;font-size:24px}
+.add{all:unset;cursor:pointer;padding:12px 20px;border-radius:30px;background:var(--cherry);color:#fff;font-size:13.5px;font-weight:500;transition:transform .2s}
+.add:hover{transform:scale(1.05)}
+
+.sub{max-width:1280px;margin:90px auto 0;border-radius:28px;background:var(--ink);color:var(--paper);display:grid;grid-template-columns:1.2fr 1fr;overflow:hidden}
+.sub .t{padding:56px}
+.sub h3{font-family:'Playfair Display',serif;font-weight:400;font-size:42px;line-height:1.1}
+.sub h3 em{color:var(--kraft)}
+.sub p{color:#cdbca8;margin:16px 0 28px;line-height:1.7}
+.sub .btn.pri{background:var(--paper);color:var(--ink)}
+.sub .v{background:radial-gradient(circle at 60% 50%,#4a3020,#2b1d14);display:grid;place-items:center}
+
+footer{padding:60px 32px;text-align:center;color:var(--soft);font-size:14px}
+footer .serif{font-size:26px;color:var(--ink);margin-bottom:8px}
+
+.drawer{position:fixed;inset:0;z-index:90;pointer-events:none}
+.drawer .bg{position:absolute;inset:0;background:rgba(43,29,20,.35);opacity:0;transition:opacity .3s}
+.drawer .panel{position:absolute;right:0;top:0;bottom:0;width:min(420px,92vw);background:var(--paper);transform:translateX(100%);transition:transform .45s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.drawer.open{pointer-events:auto}.drawer.open .bg{opacity:1}.drawer.open .panel{transform:none}
+.panel .h{display:flex;justify-content:space-between;align-items:center;padding:22px 24px;border-bottom:1px solid var(--line)}
+.panel .h b{font-family:'Playfair Display',serif;font-size:24px;font-weight:400}
+.panel .h button{all:unset;cursor:pointer;font-size:22px}
+.free{padding:16px 24px;font-size:13px;color:var(--soft);border-bottom:1px solid var(--line)}
+.free .pb{height:5px;background:var(--line);border-radius:5px;margin-top:8px;overflow:hidden}
+.free .pb i{display:block;height:100%;background:var(--leaf);transition:width .4s}
+.items{flex:1;overflow:auto;padding:8px 24px}
+.it{display:flex;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);font-size:14px}
+.it .th{width:58px;height:58px;border-radius:12px;display:grid;place-items:center}
+.it .th svg{height:48px}
+.it .g{flex:1}.it .g small{color:var(--soft)}
+.foot{padding:22px 24px;border-top:1px solid var(--line)}
+.foot .row{margin-bottom:16px}
+.foot .btn{display:block;text-align:center;width:100%;box-sizing:border-box}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .hwrap{grid-template-columns:auto 1fr;padding:14px 18px}.hwrap nav{display:none}.logo{justify-self:start}
+  .hero{grid-template-columns:1fr;padding:36px 18px 60px;gap:36px}
+  .jgrid{grid-template-columns:1fr;gap:0}
+  .sticky{top:64px;height:36vh;z-index:2;margin-bottom:20px}
+  .step{min-height:50vh}.step h3{font-size:30px}
+  .grid{grid-template-columns:1fr}
+  .sub{grid-template-columns:1fr}.sub .v{height:220px}.sub .t{padding:34px}
+  .journey,.shop{padding:70px 18px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="announce">Miễn phí giao hàng cho đơn từ 300.000đ · Rang mới mỗi thứ Hai</div>
+<header><div class="hwrap">
+  <nav><a href="#shop">Cửa hàng</a><a href="#journey">Hành trình</a><a href="#sub">Định kỳ</a></nav>
+  <div class="logo">Alpha<em>.</em>Coffee</div>
+  <div class="tools"><span style="color:var(--soft)">Tìm kiếm</span><button class="cartbtn" id="openCart">Giỏ hàng <b id="cc">0</b></button></div>
+</div></header>
+
+<section class="hero">
+  <div>
+    <div class="kicker">Specialty · Đắk Lắk · Cầu Đất</div>
+    <h1>Từ trái chín<br>đến <em>tách cà phê.</em></h1>
+    <p>Mỗi tách cà phê đều bắt đầu từ một hành trình — đòi hỏi sự chăm chút và kiểm soát chất lượng trong từng công đoạn, từ cành cây đến tách của bạn.</p>
+    <div class="ctas"><a class="btn pri" href="#shop">Mua cà phê</a><a class="btn sec" href="#journey">Xem hành trình 9 bước</a></div>
+    <div class="trust"><div><b>9</b>công đoạn kiểm soát</div><div><b>7 ngày</b>từ lò rang đến bạn</div><div><b>100%</b>truy xuất nguồn gốc</div></div>
+  </div>
+  <div class="arch" id="arch">
+    <svg viewBox="0 0 400 500" id="heroSvg">
+      <circle cx="300" cy="110" r="46" fill="#ecc77a" opacity=".55"/>
+      <path d="M-20 150 C 90 120, 200 190, 300 150 S 420 110, 440 130" stroke="#6b4a33" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <g id="hleaves"></g>
+      <g id="hcherries"></g>
+      <path d="M0 430 Q 200 390 400 430 L400 500 L0 500 Z" fill="#c9b08a"/>
+      <text x="200" y="476" text-anchor="middle" font-family="Be Vietnam Pro" font-size="12" fill="#6b4a33" letter-spacing="2">CHẠM VÀO TRÁI CHÍN</text>
+    </svg>
+    <div class="tag"><b>Vụ mùa 2026</b>Thu hái thủ công · Natural</div>
+  </div>
+</section>
+
+<div class="marquee"><div id="mq"></div></div>
+
+<section class="journey" id="journey">
+  <div class="sec-head reveal">
+    <h2>From Cherry to Cup —<br><em>hành trình của chất lượng.</em></h2>
+    <p>Chín công đoạn, mỗi công đoạn một lần kiểm tra. Cuộn xuống để theo dõi hạt cà phê của bạn đã đi qua những gì.</p>
+  </div>
+  <div class="jgrid">
+    <div class="sticky"><div class="frame" id="frame"><div class="big" id="big">01</div></div></div>
+    <div class="steps" id="steps"><div class="track"><i id="fill"></i></div></div>
+  </div>
+</section>
+
+<section class="shop" id="shop"><div class="in">
+  <div class="sec-head reveal" style="margin-bottom:40px">
+    <h2>Cửa hàng <em>Alpha</em></h2>
+    <p>Chọn theo độ rang, vùng trồng hoặc cách pha. Mỗi túi in ngày rang và mã lô để truy xuất.</p>
+  </div>
+  <div class="filters">
+    <div class="chips" id="chips"></div>
+    <select id="sort"><option value="pop">Phổ biến nhất</option><option value="asc">Giá thấp → cao</option><option value="desc">Giá cao → thấp</option></select>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="sub reveal" id="sub">
+    <div class="t"><h3>Không bao giờ hết cà phê —<br><em>giao định kỳ, giảm 10%.</em></h3><p>Chọn tần suất 2 hoặc 4 tuần. Bỏ qua, đổi vị hoặc huỷ bất cứ lúc nào.</p><a class="btn pri" href="#">Bắt đầu đăng ký</a></div>
+    <div class="v" id="subArt"></div>
+  </div>
+</div></section>
+
+<footer><div class="serif">FROM CHERRY TO CUP — A JOURNEY OF QUALITY.</div>Từ trái cà phê đến tách cà phê – Hành trình tạo nên chất lượng.</footer>
+
+<div class="drawer" id="drawer"><div class="bg" id="dbg"></div><div class="panel">
+  <div class="h"><b>Giỏ hàng</b><button id="close" aria-label="Đóng">×</button></div>
+  <div class="free" id="free"></div>
+  <div class="items" id="items"></div>
+  <div class="foot"><div class="row"><span>Tạm tính</span><span class="p serif" id="sum">0đ</span></div><a class="btn pri" href="#">Thanh toán · MoMo / VNPay / COD</a></div>
+</div></div>
+
+<script>
+const $=s=>document.querySelector(s),ns='http://www.w3.org/2000/svg';
+const vnd=v=>v.toLocaleString('vi-VN')+'đ';
+
+/* hero branch */
+[[30,140,-25],[110,140,30],[160,150,-40],[230,170,25],[280,150,-30],[350,128,35],[80,150,170],[320,150,160]].forEach(([x,y,r],k)=>{
+  const g=document.createElementNS(ns,'g');g.setAttribute('transform',`translate(${x} ${y}) rotate(${r})`);
+  g.innerHTML=`<path d="M0 0 C 18 -18, 56 -18, 78 0 C 56 18, 18 18, 0 0 Z" fill="${k%2?'#4f6b3a':'#628548'}"/><path d="M4 0 L72 0" stroke="#3a5229" stroke-width="1.3"/>`;$('#hleaves').append(g)});
+const HC=[[120,175],[138,183],[126,198],[148,200],[200,190],[218,198],[206,212],[262,178],[280,186],[268,200]];
+HC.forEach(([x,y],k)=>{const c=document.createElementNS(ns,'g');c.classList.add('cherry');c.style.transformOrigin=`${x}px ${y}px`;
+  c.innerHTML=`<circle cx="${x}" cy="${y}" r="11" fill="${k===3?'#7f9a48':'#a3302a'}"/><circle cx="${x-3.5}" cy="${y-3.5}" r="2.8" fill="#fff" opacity=".45"/>`;
+  c.onclick=()=>{c.style.pointerEvents='none';c.animate([{transform:'translateY(0)'},{transform:'translateY(250px)',offset:.8},{transform:'translateY(236px)',offset:.9},{transform:'translateY(250px)'}],{duration:900,easing:'cubic-bezier(.55,0,1,.45)',fill:'forwards'})};
+  $('#hcherries').append(c)});
+
+/* marquee */
+const words=['Harvesting','Cherry Selection','Flotation Sorting','Natural Drying','Hulling','Grading & Sorting','Roasting','Packaging','Bean to Cup'];
+const mqHTML=words.map(w=>`${w}<span>✦</span>`).join('');$('#mq').innerHTML=mqHTML+mqHTML;
+
+/* illustrations (line art) */
+const S='fill="none" stroke="#2b1d14" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
+const R='#a3302a',G='#6f8f4e',K='#c89b6d',Bn='#5a3820';
+const bean=(x,y,r=0,c=Bn,s=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><ellipse rx="13" ry="9" fill="${c}" stroke="#2b1d14" stroke-width="2.4"/><path d="M-11 0 C -4 -4, 4 4, 11 0" ${S} stroke-width="2"/></g>`;
+const cherry=(x,y,c=R,r=12)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="#2b1d14" stroke-width="2.4"/><circle cx="${x-r*.3}" cy="${y-r*.3}" r="${r*.22}" fill="#fff" opacity=".6"/>`;
+const ILL=[
+ `<path d="M10 70 C 80 40, 160 100, 290 60" ${S} stroke-width="6"/><path d="M60 58 C 70 30, 110 30, 120 50 C 100 62, 80 64, 60 58Z" fill="${G}" stroke="#2b1d14" stroke-width="2.4"/><path d="M200 78 C 215 50, 255 52, 262 72 C 240 86, 220 86, 200 78Z" fill="${G}" stroke="#2b1d14" stroke-width="2.4"/>${cherry(110,95)}${cherry(132,104)}${cherry(116,122)}${cherry(170,100)}${cherry(186,112,'#7f9a48')}${cherry(172,126)}<path d="M40 250 Q150 200 260 250" ${S}/><text x="150" y="280" font-size="13" text-anchor="middle" fill="#7a6656" font-family="Be Vietnam Pro">chỉ hái trái chín đỏ</text>`,
+ `<path d="M50 150 L250 150 L225 250 L75 250 Z" fill="#e3d2b6" stroke="#2b1d14" stroke-width="3" stroke-linejoin="round"/><path d="M60 180 L240 180 M68 215 L232 215" ${S} stroke-width="2"/>${cherry(110,140)}${cherry(135,134)}${cherry(160,140)}${cherry(185,134)}${cherry(205,142)}<g transform="translate(250 60) rotate(25)">${cherry(0,0,'#7f9a48')}</g><path d="M232 78 C 240 100, 236 112, 226 122" ${S} stroke-dasharray="4 7"/>`,
+ `<rect x="40" y="70" width="220" height="190" rx="18" ${S}/><path d="M44 110 Q 70 100 96 110 T 148 110 T 200 110 T 256 110 L256 256 L44 256 Z" fill="#a9cbd8" opacity=".7"/>${cherry(150,104,'#8a4a34')}${cherry(90,232)}${cherry(120,238)}${cherry(150,230)}${cherry(180,238)}${cherry(210,232)}<circle cx="80" cy="180" r="4" ${S} stroke-width="2"/><circle cx="220" cy="160" r="3" ${S} stroke-width="2"/><path d="M150 84 L150 60 M140 68 L150 58 L160 68" ${S}/>`,
+ `<circle cx="225" cy="70" r="32" fill="#ecc77a" stroke="#2b1d14" stroke-width="3"/><g ${S} stroke-width="2.5">${[...Array(8)].map((_,k)=>{const a=k*Math.PI/4;return `<path d="M${225+Math.cos(a)*42} ${70+Math.sin(a)*42} L${225+Math.cos(a)*54} ${70+Math.sin(a)*54}"/>`}).join('')}</g><path d="M20 250 L280 250 L250 170 L50 170 Z" fill="#d9c6a6" stroke="#2b1d14" stroke-width="3" stroke-linejoin="round"/>${[...Array(12)].map((_,k)=>cherry(78+(k%6)*30+(k>5?14:0),190+(k>5?30:0),'#6a2a22',10)).join('')}`,
+ `<path d="M90 40 L210 40 L178 110 L122 110 Z" fill="#cfc4b4" stroke="#2b1d14" stroke-width="3" stroke-linejoin="round"/><rect x="105" y="108" width="90" height="110" rx="12" fill="#e7ddcd" stroke="#2b1d14" stroke-width="3"/><circle cx="150" cy="160" r="22" ${S} stroke-dasharray="6 6"/><path d="M195 190 L250 240" ${S} stroke-width="10"/>${bean(238,262,20,'#b6c08a')}${bean(262,256,-30,'#b6c08a')}${bean(252,276,70,'#b6c08a')}${cherry(150,30,'#6a2a22',10)}<path d="M80 150 Q 60 130 50 150" ${S} stroke-width="2" stroke-dasharray="3 6"/>`,
+ `<path d="M40 100 L260 100 M40 165 L260 165" ${S} stroke-width="5" stroke-dasharray="2 10"/>${[0,1,2,3,4].map(k=>bean(70+k*40,86,k*30,'#b6c08a')).join('')}${[0,1,2,3].map(k=>bean(90+k*40,152,k*40,'#b6c08a',.85)).join('')}${bean(200,250,30,'#2b2420')}<path d="M170 210 L235 210 L228 270 L177 270Z" ${S}/><text x="270" y="104" font-size="12" fill="#7a6656" font-family="Be Vietnam Pro">18</text><text x="270" y="169" font-size="12" fill="#7a6656" font-family="Be Vietnam Pro">16</text>`,
+ `<circle cx="150" cy="150" r="96" fill="#e7ddcd" stroke="#2b1d14" stroke-width="3"/><circle cx="150" cy="150" r="74" fill="#3a2a20" stroke="#2b1d14" stroke-width="3"/>${[0,1,2,3,4,5,6].map(k=>{const a=k*0.9;return bean(150+Math.cos(a)*42,150+Math.sin(a)*42,k*50,['#b6c08a','#c9a35a','#a8743f','#8a5a32','#6b4226','#5a3820','#4a2c17'][k],.8)}).join('')}<path d="M110 270 Q 125 240 140 270 Q 150 230 160 270 Q 175 240 190 270 Z" fill="#e8742b" stroke="#2b1d14" stroke-width="2.4" stroke-linejoin="round"/><path d="M226 40 L226 100" ${S} stroke-width="14"/><path d="M226 30 Q 236 15 226 0" ${S} stroke-width="2" stroke-dasharray="3 5"/>`,
+ `<path d="M85 60 L215 60 L228 268 Q150 282 72 268 Z" fill="${K}" stroke="#2b1d14" stroke-width="3" stroke-linejoin="round"/><path d="M85 60 L95 40 L205 40 L215 60" ${S}/><rect x="105" y="150" width="90" height="80" rx="4" fill="#f6f0e6" stroke="#2b1d14" stroke-width="2.4"/><text x="150" y="182" text-anchor="middle" font-family="Playfair Display" font-size="14" fill="#2b1d14">ALPHA</text><text x="150" y="202" text-anchor="middle" font-family="Be Vietnam Pro" font-size="9" fill="#7a6656">250g · Natural</text><circle cx="150" cy="105" r="9" ${S} stroke-width="2.4"/>${bean(112,20,30)}${bean(180,14,-20)}`,
+ `<ellipse cx="150" cy="250" rx="110" ry="18" fill="#e7ddcd" stroke="#2b1d14" stroke-width="3"/><path d="M70 140 L230 140 Q226 238 150 242 Q74 238 70 140 Z" fill="#fbf6ee" stroke="#2b1d14" stroke-width="3" stroke-linejoin="round"/><path d="M228 160 C 270 160, 270 210, 222 206" ${S} stroke-width="8"/><ellipse cx="150" cy="141" rx="78" ry="12" fill="#5a3820" stroke="#2b1d14" stroke-width="2.4"/><g ${S} stroke-width="2.5" stroke="#7a6656"><path d="M120 120 C 110 100, 135 90, 122 66"/><path d="M150 120 C 140 96, 165 86, 152 56"/><path d="M180 120 C 170 100, 195 90, 182 66"/></g>${bean(250,250,20,Bn,.9)}`
+];
+
+const STEPS=[
+ ['Thu hoạch','Harvesting','Hành trình bắt đầu tại vùng trồng, nơi những trái cà phê chín được thu hoạch cẩn thận. Việc lựa chọn đúng thời điểm thu hái tạo nền tảng cho chất lượng và hương vị.','Hái chọn lọc trái chín đỏ'],
+ ['Chọn lọc trái chín','Cherry Selection','Loại bỏ trái xanh, trái chưa đạt độ chín, trái hư hỏng và tạp chất. Chỉ nguyên liệu đáp ứng yêu cầu mới được chuyển sang công đoạn tiếp theo.','Kiểm tra thủ công từng mẻ'],
+ ['Phân loại bằng nước','Flotation Sorting','Dựa trên khác biệt về tỷ trọng, trái nổi — thường là lép, khô hoặc khuyết tật — được tách ra, nâng cao độ đồng đều trước khi phơi.','Trái nổi bị loại bỏ'],
+ ['Phơi khô tự nhiên','Natural Drying','Trải đều trên sân hoặc giàn phơi dưới nắng, đảo trộn thường xuyên và theo dõi độ ẩm để khô đồng đều, gìn giữ đặc tính hương vị tự nhiên.','Theo dõi độ ẩm mỗi ngày'],
+ ['Xay bóc vỏ','Hulling','Khi đạt độ ẩm yêu cầu, trái khô được đưa vào hệ thống xay bóc vỏ, tách lớp vỏ ngoài để lộ hạt nhân xanh bên trong.','Lộ ra hạt nhân xanh'],
+ ['Phân loại hạt','Grading & Sorting','Làm sạch và phân loại theo kích thước, tỷ trọng, màu sắc. Hạt vỡ, đen, sâu và tạp chất được loại bỏ để tạo lô nhân đồng đều.','Phân cỡ sàng 16 – 18'],
+ ['Rang cà phê','Roasting','Dưới nhiệt độ và thời gian được kiểm soát, hạt chuyển màu nâu đặc trưng và phát triển hương thơm cùng nhiều tầng hương vị.','Mỗi mức rang một cá tính'],
+ ['Đóng gói','Packaging','Sau khi rang và làm nguội, cà phê được kiểm tra và đóng gói cẩn thận, bảo vệ chất lượng và gìn giữ hương thơm.','Túi van một chiều, in ngày rang'],
+ ['Từ hạt đến tách','From Bean to Cup','Khi hạt được xay và pha chế, hành trình hoàn thiện trong từng tách — kết quả của sự tận tâm trong từng bước.','A journey of quality']
+];
+const frame=$('#frame'),steps=$('#steps');
+ILL.forEach((svg,k)=>{const d=document.createElement('div');d.className='ill'+(k?'':' on');d.innerHTML=`<svg viewBox="0 0 300 300">${svg}</svg>`;frame.append(d)});
+STEPS.forEach(([vi,en,p,c],k)=>{const d=document.createElement('article');d.className='step'+(k?'':' on');d.dataset.k=k;
+  d.innerHTML=`<div class="n">BƯỚC ${String(k+1).padStart(2,'0')} / 09</div><h3>${vi}</h3><h4>${en}</h4><p>${p}</p><span class="chip">${c}</span>`;steps.append(d)});
+const ills=[...frame.querySelectorAll('.ill')],stepEls=[...steps.querySelectorAll('.step')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const k=+e.target.dataset.k;
+  stepEls.forEach((s,i)=>s.classList.toggle('on',i===k));ills.forEach((s,i)=>s.classList.toggle('on',i===k));$('#big').textContent=String(k+1).padStart(2,'0')}}),{rootMargin:'-45% 0px -45% 0px'});
+stepEls.forEach(s=>io.observe(s));
+addEventListener('scroll',()=>{const r=steps.getBoundingClientRect();const p=Math.max(0,Math.min(1,(innerHeight*.5-r.top)/r.height));$('#fill').style.height=(p*100)+'%'},{passive:true});
+const ro=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+
+/* shop */
+const PRODUCTS=[
+ {n:'Robusta Honey',o:'Đắk Lắk',tags:['robusta','dam'],r:.72,p:185000,notes:['Chocolate đen','Mật ong','Hạt dẻ'],bg:'#ead7c3',c:'#a3302a',badge:'Bán chạy',pop:1},
+ {n:'Arabica Natural',o:'Cầu Đất',tags:['arabica','vua'],r:.45,p:245000,notes:['Dâu rừng','Cacao','Hoa nhài'],bg:'#e4e0c9',c:'#6f8f4e',badge:'Mới',pop:2},
+ {n:'Culi Đặc Biệt',o:'Gia Lai',tags:['robusta','dam'],r:.9,p:165000,notes:['Đậm','Caramel cháy','Hậu ngọt'],bg:'#e8d3c8',c:'#5a3820',pop:3},
+ {n:'Arabica Washed',o:'Sơn La',tags:['arabica','vua'],r:.3,p:225000,notes:['Cam vàng','Trà đen','Đường nâu'],bg:'#dfe3d2',c:'#c89b6d',pop:4},
+ {n:'Alpha Signature',o:'Blend',tags:['arabica','robusta','vua'],r:.6,p:199000,notes:['Cân bằng','Sô-cô-la sữa','Hạnh nhân'],bg:'#eadfca',c:'#2b1d14',badge:'Khuyên dùng',pop:0},
+ {n:'Phin Truyền Thống',o:'Đắk Lắk',tags:['robusta','dam'],r:.95,p:145000,notes:['Đậm đà','Bơ rang','Hậu đắng dịu'],bg:'#e6d0bd',c:'#7a2a22',pop:5}
+];
+const SIZE={'250g':1,'500g':1.9,'1kg':3.6};
+const bagSvg=(c,n)=>`<svg viewBox="0 0 200 260"><ellipse cx="100" cy="250" rx="70" ry="7" fill="#2b1d14" opacity=".15"/><path d="M42 34 L158 34 L168 240 Q100 252 32 240 Z" fill="#c89b6d" stroke="#2b1d14" stroke-width="2.5" stroke-linejoin="round"/><path d="M42 34 L50 18 L150 18 L158 34" fill="#b4875a" stroke="#2b1d14" stroke-width="2.5" stroke-linejoin="round"/><rect x="56" y="106" width="88" height="96" rx="4" fill="#f6f0e6" stroke="#2b1d14" stroke-width="2"/><rect x="56" y="106" width="88" height="14" fill="${c}"/><text x="100" y="146" text-anchor="middle" font-family="Playfair Display" font-size="15" fill="#2b1d14">ALPHA</text><text x="100" y="166" text-anchor="middle" font-family="Be Vietnam Pro" font-size="8.5" fill="#7a6656">${n.toUpperCase()}</text><circle cx="100" cy="70" r="8" fill="none" stroke="#2b1d14" stroke-width="2"/></svg>`;
+const FILTERS=[['all','Tất cả'],['vua','Rang vừa'],['dam','Rang đậm'],['arabica','Arabica'],['robusta','Robusta']];
+let filter='all',sort='pop';const sel={};
+$('#chips').innerHTML=FILTERS.map(([k,v])=>`<button data-f="${k}" class="${k==='all'?'on':''}">${v}</button>`).join('');
+$('#chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.f;[...$('#chips').children].forEach(x=>x.classList.toggle('on',x===b));render()};
+$('#sort').onchange=e=>{sort=e.target.value;render()};
+function render(){
+  let list=PRODUCTS.map((p,i)=>({...p,i})).filter(p=>filter==='all'||p.tags.includes(filter));
+  list.sort((a,b)=>sort==='asc'?a.p-b.p:sort==='desc'?b.p-a.p:a.pop-b.pop);
+  $('#grid').innerHTML=list.map(p=>{const s=sel[p.i]||'250g';return `<article class="card"><div class="pic" style="background:${p.bg}">${p.badge?`<span class="badge">${p.badge}</span>`:''}${bagSvg(p.c,p.n)}</div>
+  <div class="body"><div class="o">${p.o}</div><h3>${p.n}</h3><div class="tn">${p.notes.map(n=>`<span>${n}</span>`).join('')}</div>
+  <div class="rm">Sáng<div class="b"><i style="left:${p.r*100}%"></i></div>Đậm</div>
+  <div class="sizes">${Object.keys(SIZE).map(z=>`<button data-i="${p.i}" data-z="${z}" class="${z===s?'on':''}">${z}</button>`).join('')}</div>
+  <div class="row"><span class="p">${vnd(Math.round(p.p*SIZE[s]/1000)*1000)}</span><button class="add" data-i="${p.i}">Thêm vào giỏ</button></div></div></article>`}).join('');
+}
+render();
+$('#grid').onclick=e=>{const z=e.target.closest('.sizes button');if(z){sel[z.dataset.i]=z.dataset.z;render();return}
+  const a=e.target.closest('.add');if(a){addCart(+a.dataset.i)}};
+$('#subArt').innerHTML=bagSvg('#c89b6d','Subscription').replace('<svg','<svg style="height:200px"');
+
+/* cart drawer */
+const cart=[];const FREE=300000;
+function addCart(i){const s=sel[i]||'250g';const f=cart.find(c=>c.i===i&&c.s===s);f?f.q++:cart.push({i,s,q:1});drawCart();$('#drawer').classList.add('open')}
+function drawCart(){
+  const sum=cart.reduce((t,c)=>t+Math.round(PRODUCTS[c.i].p*SIZE[c.s]/1000)*1000*c.q,0);
+  $('#cc').textContent=cart.reduce((t,c)=>t+c.q,0);$('#sum').textContent=vnd(sum);
+  $('#free').innerHTML=(sum>=FREE?'Bạn được <b>miễn phí giao hàng</b> 🎉':`Thêm <b>${vnd(FREE-sum)}</b> để được miễn phí giao hàng`)+`<div class="pb"><i style="width:${Math.min(100,sum/FREE*100)}%"></i></div>`;
+  $('#items').innerHTML=cart.length?cart.map(c=>{const p=PRODUCTS[c.i];return `<div class="it"><div class="th" style="background:${p.bg}">${bagSvg(p.c,p.n)}</div><div class="g">${p.n}<br><small>${p.o} · ${c.s} · x${c.q}</small></div><b>${vnd(Math.round(p.p*SIZE[c.s]/1000)*1000*c.q)}</b></div>`}).join(''):'<p style="padding:30px 0;color:var(--soft)">Giỏ hàng đang trống.</p>';
+}
+drawCart();
+$('#openCart').onclick=()=>$('#drawer').classList.add('open');
+$('#close').onclick=$('#dbg').onclick=()=>$('#drawer').classList.remove('open');
+</script>
+</body>
+</html>

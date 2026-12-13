@@ -1,0 +1,301 @@
+{
+  "brand": "BeanVista",
+  "assets": [
+    {
+      "id": "roaster-full",
+      "label": "Máy rang nguyên chiếc",
+      "group": "roaster",
+      "path": "roaster/roaster-full.png",
+      "width": 974,
+      "height": 1362
+    },
+    {
+      "id": "roaster-closeup",
+      "label": "Máy rang cận cảnh",
+      "group": "roaster",
+      "path": "roaster/roaster-closeup.png",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "id": "hopper-front",
+      "label": "Mép phễu phía trước",
+      "group": "roaster",
+      "path": "roaster/hopper-front.png",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "id": "bean-light",
+      "label": "Hạt rang nhẹ",
+      "group": "beans",
+      "path": "beans/bean-light.png",
+      "width": 360,
+      "height": 378
+    },
+    {
+      "id": "bean-medium",
+      "label": "Hạt rang vừa",
+      "group": "beans",
+      "path": "beans/bean-medium.png",
+      "width": 398,
+      "height": 398
+    },
+    {
+      "id": "bean-dark",
+      "label": "Hạt rang đậm",
+      "group": "beans",
+      "path": "beans/bean-dark.png",
+      "width": 323,
+      "height": 429
+    },
+    {
+      "id": "bean-back",
+      "label": "Hạt nhìn từ mặt sau",
+      "group": "beans",
+      "path": "beans/bean-back.png",
+      "width": 301,
+      "height": 420
+    },
+    {
+      "id": "bean-side",
+      "label": "Hạt nhìn nghiêng",
+      "group": "beans",
+      "path": "beans/bean-side.png",
+      "width": 443,
+      "height": 323
+    },
+    {
+      "id": "bean-defocused",
+      "label": "Hạt tiền cảnh mờ",
+      "group": "beans",
+      "path": "beans/bean-defocused.png",
+      "width": 477,
+      "height": 475
+    },
+    {
+      "id": "coffee-branch",
+      "label": "Cành cà phê chín",
+      "group": "botanicals",
+      "path": "botanicals/coffee-branch.png",
+      "width": 735,
+      "height": 506
+    },
+    {
+      "id": "coffee-leaf",
+      "label": "Lá cà phê",
+      "group": "botanicals",
+      "path": "botanicals/coffee-leaf.png",
+      "width": 620,
+      "height": 408
+    },
+    {
+      "id": "cherry-cluster",
+      "label": "Chùm quả cà phê",
+      "group": "botanicals",
+      "path": "botanicals/cherry-cluster.png",
+      "width": 422,
+      "height": 358
+    },
+    {
+      "id": "coffee-sack",
+      "label": "Bao đay đựng hạt",
+      "group": "botanicals",
+      "path": "botanicals/coffee-sack.png",
+      "width": 509,
+      "height": 481
+    },
+    {
+      "id": "roasted-bean-pile",
+      "label": "Đống hạt rang",
+      "group": "details",
+      "path": "details/roasted-bean-pile.png",
+      "width": 600,
+      "height": 312
+    },
+    {
+      "id": "ground-coffee-pile",
+      "label": "Bột cà phê",
+      "group": "details",
+      "path": "details/ground-coffee-pile.png",
+      "width": 605,
+      "height": 348
+    },
+    {
+      "id": "copper-capsule",
+      "label": "Viên nén màu đồng",
+      "group": "details",
+      "path": "details/copper-capsule.png",
+      "width": 406,
+      "height": 405
+    },
+    {
+      "id": "roaster-steam",
+      "label": "Làn khói máy rang",
+      "group": "details",
+      "path": "details/roaster-steam.png",
+      "width": 306,
+      "height": 676
+    },
+    {
+      "id": "arabica-premium",
+      "label": "Arabica Premium",
+      "group": "products",
+      "path": "products/arabica-premium.png",
+      "width": 365,
+      "height": 472
+    },
+    {
+      "id": "robusta-strong",
+      "label": "Robusta Strong",
+      "group": "products",
+      "path": "products/robusta-strong.png",
+      "width": 371,
+      "height": 472
+    },
+    {
+      "id": "blend-harmony",
+      "label": "Blend Harmony",
+      "group": "products",
+      "path": "products/blend-harmony.png",
+      "width": 379,
+      "height": 470
+    },
+    {
+      "id": "espresso-capsules",
+      "label": "Espresso Capsules",
+      "group": "products",
+      "path": "products/espresso-capsules.png",
+      "width": 547,
+      "height": 347
+    },
+    {
+      "id": "ground-arabica",
+      "label": "Ground Arabica",
+      "group": "products",
+      "path": "products/ground-arabica.png",
+      "width": 335,
+      "height": 434
+    },
+    {
+      "id": "pour-over-set",
+      "label": "Pour-over Set",
+      "group": "products",
+      "path": "products/pour-over-set.png",
+      "width": 399,
+      "height": 446
+    },
+    {
+      "id": "bean-mark",
+      "label": "Biểu tượng hạt",
+      "group": "brand",
+      "path": "brand/bean-mark.svg",
+      "width": 56,
+      "height": 56
+    },
+    {
+      "id": "beanvista-wordmark",
+      "label": "Logo BeanVista",
+      "group": "brand",
+      "path": "brand/beanvista-wordmark.svg",
+      "width": 232,
+      "height": 56
+    },
+    {
+      "id": "search",
+      "label": "Tìm kiếm",
+      "group": "icons",
+      "path": "icons/search.svg",
+      "width": 24,
+      "height": 24
+    },
+    {
+      "id": "cart",
+      "label": "Giỏ hàng",
+      "group": "icons",
+      "path": "icons/cart.svg",
+      "width": 24,
+      "height": 24
+    },
+    {
+      "id": "arrow-right",
+      "label": "Mũi tên sang phải",
+      "group": "icons",
+      "path": "icons/arrow-right.svg",
+      "width": 24,
+      "height": 24
+    },
+    {
+      "id": "arrow-down",
+      "label": "Mũi tên xuống",
+      "group": "icons",
+      "path": "icons/arrow-down.svg",
+      "width": 24,
+      "height": 24
+    },
+    {
+      "id": "chevron-down",
+      "label": "Mở danh sách",
+      "group": "icons",
+      "path": "icons/chevron-down.svg",
+      "width": 24,
+      "height": 24
+    },
+    {
+      "id": "check",
+      "label": "Dấu chọn",
+      "group": "icons",
+      "path": "icons/check.svg",
+      "width": 24,
+      "height": 24
+    },
+    {
+      "id": "scroll-mouse",
+      "label": "Gợi ý cuộn",
+      "group": "icons",
+      "path": "icons/scroll-mouse.svg",
+      "width": 24,
+      "height": 24
+    },
+    {
+      "id": "natural-leaves",
+      "label": "Hạt tự nhiên",
+      "group": "icons",
+      "path": "icons/natural-leaves.svg",
+      "width": 24,
+      "height": 24
+    },
+    {
+      "id": "delivery-truck",
+      "label": "Giao hàng",
+      "group": "icons",
+      "path": "icons/delivery-truck.svg",
+      "width": 24,
+      "height": 24
+    },
+    {
+      "id": "secure-payment",
+      "label": "Thanh toán an toàn",
+      "group": "icons",
+      "path": "icons/secure-payment.svg",
+      "width": 24,
+      "height": 24
+    },
+    {
+      "id": "home-espresso-curve",
+      "label": "Đường cong trang chủ",
+      "group": "backgrounds",
+      "path": "backgrounds/home-espresso-curve.svg",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "id": "roasting-espresso-curve",
+      "label": "Đường cong phần rang",
+      "group": "backgrounds",
+      "path": "backgrounds/roasting-espresso-curve.svg",
+      "width": 1672,
+      "height": 941
+    }
+  ]
+}

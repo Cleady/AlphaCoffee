@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mẫu C — Interactive 3D Roastery · Alpha Coffee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://images.pexels.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<style>
+:root{--bg:#fff4e6;--ink:#3b2314;--terra:#d9622b;--mint:#9cc5a1;--sun:#ffc857;--card:#fffaf2;--sh:6px 6px 0 var(--ink)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'Be Vietnam Pro',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.box{background:var(--card);border:3px solid var(--ink);border-radius:22px;box-shadow:var(--sh)}
+.btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border:3px solid var(--ink);border-radius:16px;font-weight:800;font-size:15px;background:var(--card);box-shadow:4px 4px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn.terra{background:var(--terra);color:#fff}.btn.sun{background:var(--sun)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+header{max-width:1360px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:20px 28px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;letter-spacing:-.02em}
+.logo i{width:34px;height:34px;border-radius:50%;background:var(--terra);border:3px solid var(--ink);display:grid;place-items:center}
+nav{display:flex;gap:8px}nav a{text-decoration:none;color:var(--ink);font-weight:700;font-size:14px;padding:8px 14px;border-radius:12px}nav a:hover{background:#ffe2c2}
+.cart b{background:var(--ink);color:var(--sun);border-radius:9px;padding:1px 8px;margin-left:4px}
+
+.hero{max-width:1360px;margin:0 auto;display:grid;grid-template-columns:.72fr 1.28fr;gap:34px;padding:16px 28px 70px;align-items:center}
+.pill{display:inline-block;background:var(--mint);border:3px solid var(--ink);border-radius:30px;padding:6px 14px;font-weight:800;font-size:12.5px;letter-spacing:.06em}
+.hero h1{font-size:clamp(38px,4.8vw,70px);line-height:1;font-weight:900;letter-spacing:-.035em;margin:20px 0}
+.hero h1 span{background:var(--sun);padding:0 10px;border:3px solid var(--ink);border-radius:14px;display:inline-block;transform:rotate(-2deg)}
+.hero h1 em{font-style:normal;color:var(--terra)}
+.hero p{font-size:16.5px;line-height:1.65;max-width:440px;font-weight:500}
+.how{margin-top:24px;display:grid;gap:10px}
+.how div{display:flex;gap:12px;align-items:center;font-weight:600;font-size:14.5px}
+.how b{width:30px;height:30px;flex:none;border-radius:10px;border:3px solid var(--ink);display:grid;place-items:center;background:var(--card);font-size:13px}
+.lab{position:relative;padding:12px}
+.view{position:relative;border-radius:14px;overflow:hidden;background:linear-gradient(#cfe8f3 0%,#e9f1e4 55%,#f6e6cc 100%);aspect-ratio:16/10.5}
+.view canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
+.load{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;transition:opacity .6s;background:inherit}
+.hint{position:absolute;left:16px;top:14px;background:var(--card);border:3px solid var(--ink);border-radius:12px;padding:7px 12px;font-weight:800;font-size:13px;transition:opacity .4s}
+.temp{position:absolute;right:16px;top:14px;background:var(--ink);color:var(--sun);border-radius:12px;padding:6px 12px;font-weight:900;font-size:20px;font-variant-numeric:tabular-nums}
+.temp small{display:block;font-size:10px;color:#e8d6c2;font-weight:700;letter-spacing:.1em}
+.bar{position:absolute;left:16px;right:16px;bottom:14px;height:14px;border:3px solid var(--ink);border-radius:10px;background:#fff;overflow:hidden;opacity:0;transition:opacity .3s}
+.bar i{display:block;height:100%;width:0;background:#9aa35f}
+.crack{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%) rotate(-6deg) scale(.5);opacity:0;font-weight:900;font-size:34px;color:var(--sun);-webkit-text-stroke:2px var(--ink);pointer-events:none}
+.crack.go{animation:pop 1.3s ease-out}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,-50%) rotate(-6deg) scale(.5)}20%{opacity:1;transform:translate(-50%,-50%) rotate(-6deg) scale(1.15)}100%{opacity:0;transform:translate(-50%,-90%) rotate(-6deg) scale(1)}}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 4px 2px}
+.levels{display:flex;gap:8px}
+.levels button{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;padding:8px 12px;border:3px solid var(--ink);border-radius:12px;font-weight:700;font-size:13px;background:var(--card)}
+.levels button i{width:14px;height:18px;border-radius:50%;border:2px solid var(--ink)}
+.levels button.on{background:var(--ink);color:var(--card)}
+.counter{font-weight:800;font-size:14px}
+.result{position:absolute;left:28px;top:70px;width:300px;padding:16px;transform:scale(.6) rotate(-6deg);opacity:0;pointer-events:none;transition:.45s cubic-bezier(.3,1.6,.5,1)}
+.result.show{transform:none;opacity:1;pointer-events:auto}
+.result .ph{height:120px;border-radius:12px;border:3px solid var(--ink);background:center/cover;margin-bottom:12px}
+.result h4{font-size:12px;letter-spacing:.12em;font-weight:800;color:var(--terra)}
+.result h3{font-size:21px;font-weight:900;margin:6px 0 4px;letter-spacing:-.02em}
+.result p{font-size:13.5px;line-height:1.55;margin-bottom:14px}
+.result .row{display:flex;gap:8px;flex-wrap:wrap}.result .btn{padding:9px 13px;font-size:13px}
+
+.steps{padding:70px 0 90px;background:var(--ink);color:var(--card);overflow:hidden}
+.steps .head{max-width:1360px;margin:0 auto 36px;padding:0 28px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.steps h2{font-size:clamp(34px,4.4vw,58px);font-weight:900;letter-spacing:-.03em;line-height:1}.steps h2 em{font-style:normal;color:var(--sun)}
+.arrows{display:flex;gap:10px}.arrows .btn{background:var(--card);color:var(--ink);box-shadow:4px 4px 0 #000}
+.track{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 28px 26px;scrollbar-width:none}.track::-webkit-scrollbar{display:none}
+.sc{flex:0 0 320px;scroll-snap-align:start;color:var(--ink);border:3px solid #000;border-radius:24px;overflow:hidden;box-shadow:6px 6px 0 #000;display:flex;flex-direction:column}
+.sc .ph{height:210px;background:center/cover;border-bottom:3px solid #000;position:relative}
+.sc .ph b{position:absolute;left:14px;top:12px;background:var(--card);border:3px solid #000;border-radius:12px;padding:2px 10px;font-size:22px;font-weight:900}
+.sc .tx{padding:18px 20px 22px}
+.sc h3{font-size:22px;font-weight:900;letter-spacing:-.02em}
+.sc h5{font-size:11.5px;font-weight:800;letter-spacing:.14em;opacity:.7;margin:2px 0 8px}
+.sc p{font-size:14px;line-height:1.55;font-weight:500}
+
+.cfg{max-width:1360px;margin:0 auto;padding:90px 28px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.cfg .prev{position:relative;min-height:520px;overflow:hidden;background:radial-gradient(70% 60% at 50% 45%,#ffe9cf,#ffd7ad)}
+.cfg .prev canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+.label{position:absolute;left:22px;bottom:22px;padding:14px 18px;min-width:220px}
+.label small{display:block;font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--terra)}
+.label b{display:block;font-size:24px;font-weight:900;letter-spacing:-.02em;margin:2px 0}
+.label span{font-size:13px;font-weight:600}
+.cfg h2{font-size:clamp(32px,4vw,52px);font-weight:900;letter-spacing:-.03em;line-height:1.02;margin-bottom:24px}.cfg h2 em{font-style:normal;color:var(--terra)}
+.opt{margin-bottom:20px}.opt label{display:block;font-weight:800;font-size:13px;letter-spacing:.1em;margin-bottom:10px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{all:unset;cursor:pointer;padding:10px 14px;border:3px solid var(--ink);border-radius:12px;font-weight:700;font-size:14px;background:var(--card)}
+.seg button.on{background:var(--ink);color:var(--card)}
+input[type=range]{width:100%;appearance:none;height:14px;border-radius:10px;border:3px solid var(--ink);background:linear-gradient(90deg,#8f9a5c,#c9a35a,#8a5a32,#3b2314)}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:28px;height:28px;border-radius:50%;background:var(--sun);border:3px solid var(--ink)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--sun);border:3px solid var(--ink)}
+.rlab{display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-top:6px}
+.total{display:flex;justify-content:space-between;align-items:center;margin-top:28px;padding-top:22px;border-top:3px dashed var(--ink)}
+.total b{font-size:34px;font-weight:900;letter-spacing:-.03em}
+footer{background:var(--terra);color:#fff;text-align:center;padding:46px 20px;font-weight:900;font-size:clamp(18px,2.4vw,28px);border-top:3px solid var(--ink)}
+footer small{display:block;font-weight:500;font-size:13px;margin-top:8px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,160%);background:var(--sun);border:3px solid var(--ink);box-shadow:var(--sh);border-radius:16px;padding:14px 20px;font-weight:800;z-index:99;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.toast.show{transform:translate(-50%,0)}
+@media (max-width:980px){
+  nav{display:none}.hero,.cfg{grid-template-columns:1fr}
+  .view{aspect-ratio:1/1}
+  .result{position:static;width:auto;margin-top:14px;display:none}.result.show{display:block}
+  .sc{flex-basis:78vw}.cfg .prev{min-height:380px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><i><svg width="14" height="18" viewBox="-10 -13 20 26"><ellipse rx="8" ry="11" fill="#fff4e6"/><path d="M0 -10 C 4 -4, -4 4, 0 10" stroke="#3b2314" stroke-width="2.4" fill="none"/></svg></i>ALPHA COFFEE</div>
+  <nav><a href="#lab">Xưởng rang</a><a href="#steps">9 bước</a><a href="#cfg">Tự chọn túi</a><a href="#">Định kỳ</a></nav>
+  <button class="btn cart" id="cartBtn">Giỏ <b id="cc">0</b></button>
+</header>
+
+<section class="hero" id="lab">
+  <div>
+    <span class="pill">FROM CHERRY TO CUP · 3D</span>
+    <h1>Tự tay <span>thu hoạch</span> & <em>rang</em> mẻ cà phê của bạn.</h1>
+    <p>Chạm vào trái chín trên cây cà phê 3D, xem chúng bay vào máy rang, chọn mức rang — và nhận gợi ý túi cà phê hợp với bạn.</p>
+    <div class="how">
+      <div><b>1</b>Chạm trái chín đỏ trên cây (hoặc “Rung cây”)</div>
+      <div><b>2</b>Chọn mức rang: Sáng · Vừa · Đậm</div>
+      <div><b>3</b>Bấm “Rang ngay” và nhận gợi ý</div>
+    </div>
+  </div>
+  <div class="box lab">
+    <div class="view" id="view">
+      <canvas id="gl" aria-label="Cây cà phê và máy rang 3D"></canvas>
+      <div class="hint" id="hint">👆 Chạm vào trái chín trên cây</div>
+      <div class="temp" id="temp"><small>NHIỆT ĐỘ</small>25°C</div>
+      <div class="bar" id="bar"><i></i></div>
+      <div class="crack" id="crack">FIRST CRACK!</div>
+      <div class="load" id="load">Đang tải cây cà phê 3D…</div>
+    </div>
+    <div class="hud">
+      <div class="levels" id="levels"></div>
+      <span class="counter" id="counter">0 hạt trong máy</span>
+      <div style="display:flex;gap:8px"><button class="btn sun" id="shake">Rung cây</button><button class="btn terra" id="roast" disabled>Rang ngay</button></div>
+    </div>
+    <div class="box result" id="result"></div>
+  </div>
+</section>
+
+<section class="steps" id="steps">
+  <div class="head"><h2>9 bước từ <em>trái chín</em><br>đến tách cà phê.</h2><div class="arrows"><button class="btn" id="prev">←</button><button class="btn" id="next">→</button></div></div>
+  <div class="track" id="track"></div>
+</section>
+
+<section class="cfg" id="cfg">
+  <div class="box prev"><canvas id="cfgGL" aria-label="Hạt cà phê 3D theo mức rang"></canvas><div class="box label" id="label"></div></div>
+  <div>
+    <h2>Thiết kế <em>túi cà phê</em> của riêng bạn.</h2>
+    <div class="opt"><label>VÙNG TRỒNG</label><div class="seg" data-k="origin"></div></div>
+    <div class="opt"><label>MỨC RANG — xem hạt 3D đổi màu</label><input type="range" min="0" max="100" value="60" id="roastR"><div class="rlab"><span>Nhân xanh</span><span>Sáng</span><span>Vừa</span><span>Đậm</span></div></div>
+    <div class="opt"><label>CÁCH XAY</label><div class="seg" data-k="grind"></div></div>
+    <div class="opt"><label>KHỐI LƯỢNG</label><div class="seg" data-k="size"></div></div>
+    <div class="total"><div><div style="font-weight:700;font-size:13px">TỔNG</div><b id="price">0đ</b></div><button class="btn terra" id="addCfg">Thêm vào giỏ</button></div>
+  </div>
+</section>
+
+<footer>FROM CHERRY TO CUP — A JOURNEY OF QUALITY.<small>Từ trái cà phê đến tách cà phê – Hành trình tạo nên chất lượng. · Ảnh: Pexels · Model 3D: Alpha Coffee</small></footer>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import {THREE,createRenderer,addEnvironment,autoResize,loadAll,roastable,photo,clamp,lerp,smooth} from './assets/js/coffee3d.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const $=s=>document.querySelector(s);
+const vnd=v=>v.toLocaleString('vi-VN')+'đ';
+let cartN=0;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),1800)}
+function addToCart(n){$('#cc').textContent=++cartN;toast('Đã thêm: '+n)}
+$('#cartBtn').onclick=()=>toast(`Giỏ hàng có ${cartN} sản phẩm`);
+
+const M=await loadAll();
+
+/* ================= XƯỞNG RANG 3D ================= */
+const view=$('#view'),canvas=$('#gl'),renderer=createRenderer(canvas);
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+const scene=new THREE.Scene();addEnvironment(renderer,scene,.75);
+const sun=new THREE.DirectionalLight('#fff1d6',2.6);sun.position.set(-2.5,4,3);sun.castShadow=true;
+sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-3,right:3,top:3,bottom:-3});sun.shadow.bias=-.0005;scene.add(sun);
+const camera=new THREE.PerspectiveCamera(32,1,.01,50);
+const stage=new THREE.Group();scene.add(stage);
+autoResize(renderer,camera,canvas,(w,h)=>{const a=w/h;camera.position.set(0,.2,4.7*Math.max(1,(a<1?1.15:1.55)/a));camera.lookAt(0,-.05,0);
+  stage.position.set(0,a<1?.1:0,0);stage.scale.setScalar(a<1?.9:1)});
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(12,12),new THREE.ShadowMaterial({opacity:.16}));ground.rotation.x=-Math.PI/2;ground.position.y=-1.15;ground.receiveShadow=true;stage.add(ground);
+
+// cây thật
+const TREE_X=-.95,TREE_S=2.3;
+const treePivot=new THREE.Group();treePivot.position.set(TREE_X,-1.15,0);stage.add(treePivot);
+const tree=new THREE.Mesh(M.tree.geometry,M.tree.material);tree.scale.setScalar(TREE_S);tree.castShadow=true;treePivot.add(tree);
+
+// tìm vị trí chùm quả chín thật trên cây bằng cách đọc màu texture tại từng đỉnh
+function findCherrySpots(max=12){
+  const img=M.tree.material.map.image,W=256,c=document.createElement('canvas');c.width=c.height=W;
+  const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0,W,W);const px=ctx.getImageData(0,0,W,W).data;
+  const pos=M.tree.geometry.attributes.position,uv=M.tree.geometry.attributes.uv;
+  const isRed=(u,v)=>{const x=Math.min(W-1,Math.floor(u*W)),y=Math.min(W-1,Math.floor(v*W)),k=(y*W+x)*4;return px[k]>120&&px[k+1]<75&&px[k+2]<75};
+  const scan=flip=>{const out=[];for(let i=0;i<pos.count;i+=2){const u=uv.getX(i),v=uv.getY(i);if(isRed(u,flip?1-v:v))out.push(i)}return out};
+  let red=scan(false);const alt=scan(true);if(alt.length>red.length)red=alt;
+  const pts=red.map(i=>new THREE.Vector3(pos.getX(i),pos.getY(i),pos.getZ(i))).filter(p=>p.z>-.04&&p.y>.2).sort((a,b)=>b.z-a.z);
+  const pick=[];for(const p of pts){if(pick.every(q=>q.distanceTo(p)>.07))pick.push(p);if(pick.length>=max)break}
+  return pick;
+}
+const spots=findCherrySpots(12);
+
+// quả thật có thể bấm
+const CHERRY_S=.15;
+const cherries=spots.map(p=>{const m=new THREE.Mesh(M.cherry.geometry,M.cherry.material);m.scale.setScalar(CHERRY_S);m.castShadow=true;
+  const home=p.clone().multiplyScalar(TREE_S);home.z+=.05;m.userData={home,state:'hang',v:new THREE.Vector3(),delay:0,ph:Math.random()*6};treePivot.add(m);return m});
+
+// máy rang (khối cơ bản, phong cách neo-brutalism)
+const RX=1.02;
+const roaster=new THREE.Group();roaster.position.set(RX,-1.15,0);stage.add(roaster);
+const matBody=new THREE.MeshStandardMaterial({color:'#d9622b',roughness:.55});
+const matSteel=new THREE.MeshStandardMaterial({color:'#b9b4ae',metalness:1,roughness:.28,side:THREE.DoubleSide});
+const matDark=new THREE.MeshStandardMaterial({color:'#2a211c',roughness:.6});
+const outline=(geo,parent,pos)=>{const l=new THREE.LineSegments(new THREE.EdgesGeometry(geo,30),new THREE.LineBasicMaterial({color:'#3b2314'}));l.position.copy(pos);parent.add(l)};
+const bodyGeo=new RoundedBoxGeometry(1.05,.78,.74,4,.06);
+const body=new THREE.Mesh(bodyGeo,matBody);body.position.set(0,.55,0);body.castShadow=true;roaster.add(body);outline(new THREE.BoxGeometry(1.05,.78,.74),roaster,body.position);
+[[-.42,-.28],[.42,-.28],[-.42,.28],[.42,.28]].forEach(([x,z])=>{const l=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.16),matDark);l.position.set(x,.08,z);roaster.add(l)});
+const HOP={top:1.42,bot:.98,rt:.34,rb:.07,x:-.12};
+const hopper=new THREE.Mesh(new THREE.CylinderGeometry(HOP.rt,HOP.rb,HOP.top-HOP.bot,40,1,true),matSteel);hopper.position.set(HOP.x,(HOP.top+HOP.bot)/2,0);hopper.castShadow=true;roaster.add(hopper);
+const rim=new THREE.Mesh(new THREE.TorusGeometry(HOP.rt,.018,8,48),matDark);rim.rotation.x=Math.PI/2;rim.position.set(HOP.x,HOP.top,0);roaster.add(rim);
+const neck=new THREE.Mesh(new THREE.CylinderGeometry(HOP.rb,HOP.rb,.06,20),matSteel);neck.position.set(HOP.x,HOP.bot-.03,0);roaster.add(neck);
+const chim=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,.9,20),matSteel);chim.position.set(.38,1.33,-.18);chim.castShadow=true;roaster.add(chim);
+const DRUM=new THREE.Vector3(-.06,.55,.38);
+const drumRing=new THREE.Mesh(new THREE.TorusGeometry(.27,.035,12,48),matSteel);drumRing.position.copy(DRUM);roaster.add(drumRing);
+const drumBack=new THREE.Mesh(new THREE.CircleGeometry(.27,48),new THREE.MeshStandardMaterial({color:'#160f0b',roughness:.9}));drumBack.position.copy(DRUM).add(new THREE.Vector3(0,0,-.02));roaster.add(drumBack);
+const vanes=new THREE.Group();vanes.position.copy(DRUM);roaster.add(vanes);
+for(let k=0;k<3;k++){const v=new THREE.Mesh(new THREE.BoxGeometry(.5,.018,.01),new THREE.MeshStandardMaterial({color:'#4a3d35',metalness:.6,roughness:.4}));v.rotation.z=k*Math.PI/3;vanes.add(v)}
+const glass=new THREE.Mesh(new THREE.CircleGeometry(.26,48),new THREE.MeshPhysicalMaterial({color:'#ffffff',transparent:true,opacity:.12,roughness:.05,metalness:0,clearcoat:1}));glass.position.copy(DRUM).add(new THREE.Vector3(0,0,.07));roaster.add(glass);
+const panel=new THREE.Mesh(new THREE.BoxGeometry(.2,.12,.02),new THREE.MeshStandardMaterial({color:'#3b2314',emissive:'#ff9a3c',emissiveIntensity:.15}));panel.position.set(.36,.75,.38);roaster.add(panel);
+const flame=new THREE.PointLight('#ff7a2a',0,1.6);flame.position.set(-.06,.2,.45);roaster.add(flame);
+
+// hạt trong trống (instanced, shader rang)
+const BMAX=16,beanMat=M.bean.material.clone(),ROAST=roastable(beanMat);ROAST.uRoast.value=0;
+const beans=new THREE.InstancedMesh(M.bean.geometry,beanMat,BMAX);beans.count=0;beans.frustumCulled=false;roaster.add(beans);
+const beanSlots=[...Array(BMAX)].map((_,i)=>({a:i*2.39996,r:.06+((i*37)%13)/13*.13,rot:i*1.7}));
+
+// khói
+const smokeTex=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');const gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,255,255,.9)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
+const smoke=[...Array(14)].map(()=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({map:smokeTex,color:'#d9d2cb',transparent:true,opacity:0,depthWrite:false}));roaster.add(s);s.userData.t=Math.random()*2;return s});
+
+$('#load').style.opacity=0;setTimeout(()=>$('#load').remove(),700);
+
+/* --- trạng thái & tương tác --- */
+const LEVELS=[{vi:'Sáng',v:.6,sw:'#c9a35a',t:196,rec:'Arabica Washed — Sơn La',img:19162213,why:'Rang sáng giữ vị chua thanh, hương cam và trà.'},
+ {vi:'Vừa',v:1,sw:'#8a5a32',t:210,rec:'Arabica Natural — Cầu Đất',img:30444143,why:'Rang vừa cân bằng giữa vị ngọt trái cây và cacao.'},
+ {vi:'Đậm',v:1.45,sw:'#3b2314',t:224,rec:'Robusta Honey — Đắk Lắk',img:4177917,why:'Rang đậm cho thân dày, socola đen — hợp pha phin.'}];
+let level=1,absorbed=0,roasting=false,roastT=0,roastDone=false,shakeT=0,drumSpin=0;
+$('#levels').innerHTML=LEVELS.map((l,i)=>`<button data-i="${i}" class="${i===1?'on':''}"><i style="background:${l.sw}"></i>${l.vi}</button>`).join('');
+$('#levels').onclick=e=>{const b=e.target.closest('button');if(!b||roasting)return;level=+b.dataset.i;[...$('#levels').children].forEach(x=>x.classList.toggle('on',x===b))};
+const updHud=()=>{$('#counter').textContent=`${absorbed} hạt trong máy`;$('#roast').disabled=absorbed<4||roasting||roastDone};
+
+const G=-5.5,tmpV=new THREE.Vector3();
+function hopperTargetLocal(){ // toạ độ miệng phễu trong hệ của treePivot
+  const w=new THREE.Vector3(HOP.x+(Math.random()-.5)*.25,HOP.top+.02,(Math.random()-.5)*.2);roaster.localToWorld(w);return treePivot.worldToLocal(w)}
+function launch(m,delay=0){const u=m.userData;if(u.state!=='hang')return;u.state='wait';u.delay=delay;$('#hint').style.opacity=0}
+function startFlight(m){const u=m.userData,T=.85+Math.random()*.2,tgt=hopperTargetLocal();
+  u.v.subVectors(tgt,m.position).divideScalar(T);u.v.y-=.5*G*T;u.state='fly';u.spin=new THREE.Vector3(Math.random()*6,Math.random()*6,Math.random()*6)}
+function reset(){cherries.forEach(m=>{m.userData.state='hang';m.visible=true;m.position.copy(m.userData.home)});absorbed=0;beans.count=0;roasting=false;roastDone=false;roastT=0;ROAST.uRoast.value=0;
+  $('#result').classList.remove('show');$('#bar').style.opacity=0;$('#hint').style.opacity=1;updHud()}
+reset();
+
+const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
+const pick=e=>{const r=canvas.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,camera);
+  const hits=ray.intersectObjects(cherries.filter(m=>m.userData.state==='hang'),false);return hits[0]?.object};
+let hover=null;
+canvas.addEventListener('pointermove',e=>{hover=pick(e);canvas.style.cursor=hover?'pointer':'default'});
+canvas.addEventListener('pointerdown',e=>{const m=pick(e);if(m){if(roastDone)reset();launch(m)}});
+$('#shake').onclick=()=>{if(roastDone)reset();shakeT=1;cherries.filter(m=>m.userData.state==='hang').forEach((m,i)=>launch(m,.15+i*.12))};
+$('#roast').onclick=()=>{roasting=true;roastT=0;$('#bar').style.opacity=1;updHud()};
+
+function showResult(){const L=LEVELS[level],r=$('#result');
+  r.innerHTML=`<div class="ph" style="background-image:url(${photo(L.img,600)})"></div><h4>MẺ RANG HOÀN TẤT · ${L.t}°C</h4><h3>${L.rec}</h3><p>${L.why} Mẻ của bạn có ${absorbed} hạt.</p>
+  <div class="row"><button class="btn terra" id="rAdd">Thêm vào giỏ</button><button class="btn" id="rAgain">Thu hoạch lại</button></div>`;
+  r.classList.add('show');$('#rAdd').onclick=()=>addToCart(L.rec);$('#rAgain').onclick=reset}
+
+const dummy=new THREE.Object3D(),local=new THREE.Vector3();
+let last=performance.now();
+function tick(now){
+  const dt=Math.min(.033,(now-last)/1000);last=now;const tm=now/1000;
+  // cây lắc
+  shakeT=Math.max(0,shakeT-dt*.8);treePivot.rotation.z=Math.sin(tm*1.1)*.012+Math.sin(tm*22)*.05*shakeT*shakeT;
+  // quả
+  for(const m of cherries){const u=m.userData;if(!m.visible)continue;
+    if(u.state==='hang'||u.state==='wait'){m.position.copy(u.home);m.position.y+=Math.sin(tm*1.6+u.ph)*.006;m.rotation.set(Math.sin(tm+u.ph)*.15,u.ph,0);
+      const s=CHERRY_S*(m===hover?1.25:1);m.scale.setScalar(lerp(m.scale.x,s,.2));
+      if(u.state==='wait'&&(u.delay-=dt)<=0)startFlight(m);continue}
+    // bay + va chạm phễu (trong hệ roaster)
+    for(let k=0;k<4;k++){const h=dt/4;u.v.y+=G*h;m.position.addScaledVector(u.v,h);
+      local.copy(m.position);treePivot.localToWorld(local);roaster.worldToLocal(local);
+      if(local.y<HOP.top&&local.y>HOP.bot-.05){const f=(local.y-HOP.bot)/(HOP.top-HOP.bot),lim=Math.max(.0,lerp(HOP.rb,HOP.rt,f)-.06);
+        const dx=local.x-HOP.x,dz=local.z,d=Math.hypot(dx,dz);
+        if(d>lim&&d<HOP.rt+.15&&u.v.y<0){const nx=dx/d,nz=dz/d;local.x=HOP.x+nx*lim;local.z=nz*lim;
+          tmpV.copy(u.v);const vr=tmpV.x*nx+tmpV.z*nz;if(vr>0){u.v.x-=1.5*vr*nx;u.v.z-=1.5*vr*nz}u.v.multiplyScalar(.9);
+          roaster.localToWorld(local);treePivot.worldToLocal(local);m.position.copy(local)}}
+      if(local.y<HOP.bot+.02&&Math.hypot(local.x-HOP.x,local.z)<HOP.rt){m.visible=false;u.state='in';if(absorbed<BMAX)beans.count=++absorbed;updHud();break}
+      if(local.y<.02){u.v.set(0,0,0);m.visible=false;u.state='lost';break}
+    }
+    m.rotation.x+=u.spin.x*dt;m.rotation.z+=u.spin.z*dt;
+  }
+  // rang
+  const L=LEVELS[level];
+  if(roasting){roastT=Math.min(1,roastT+dt/4.2);ROAST.uRoast.value=lerp(0,L.v,smooth(0,1,roastT));
+    if(roastT>.62&&!tick.cracked){tick.cracked=true;const c=$('#crack');c.classList.remove('go');void c.offsetWidth;c.classList.add('go')}
+    if(roastT>=1){roasting=false;roastDone=true;tick.cracked=false;showResult();updHud()}}
+  const heat=roasting?1:roastDone?.25:0;
+  const temp=roasting||roastDone?Math.round(lerp(150,L.t,roasting?roastT:1)):25;
+  $('#temp').innerHTML=`<small>NHIỆT ĐỘ</small>${temp}°C`;
+  $('#bar i').style.width=(roastT*100)+'%';$('#bar i').style.background=`#${new THREE.Color().lerpColors(new THREE.Color('#9aa35f'),new THREE.Color(L.sw),roastT).getHexString()}`;
+  flame.intensity=lerp(flame.intensity,heat*2.2+Math.sin(tm*20)*.2*heat,.1);panel.material.emissiveIntensity=.15+heat*1.4;
+  drumSpin+=dt*(roasting?7:1.2);vanes.rotation.z=-drumSpin;
+  for(let i=0;i<beans.count;i++){const s=beanSlots[i],a=s.a-drumSpin*.8;
+    dummy.position.set(DRUM.x+Math.cos(a)*s.r,DRUM.y+Math.sin(a)*s.r*.9-.04,DRUM.z+.015+(i%3)*.012);dummy.rotation.set(s.rot+drumSpin*1.3,s.rot*.7+drumSpin,0);dummy.scale.setScalar(.11);dummy.updateMatrix();beans.setMatrixAt(i,dummy.matrix)}
+  beans.instanceMatrix.needsUpdate=true;
+  smoke.forEach(s=>{const u=s.userData;u.t=(u.t+dt)%2.2;const q=u.t/2.2;s.position.set(.38+Math.sin(q*6+u.t)*.06,1.8+q*.9,-.18);s.scale.setScalar(.12+q*.4);s.material.opacity=(1-q)*.55*(roasting?1:roastDone?.15:0)});
+  renderer.render(scene,camera);requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+window.__lab={cherries,launch,get absorbed(){return absorbed},spots:spots.length,
+  fill(){cherries.forEach(m=>{m.visible=false;m.userData.state="in"});beans.count=absorbed=Math.min(BMAX,cherries.length);updHud()},
+  jump(t){roastT=t}}; // móc kiểm thử
+
+/* ================= 9 BƯỚC (ảnh thật) ================= */
+const STEPS=[['Thu hoạch','HARVESTING','Hái đúng thời điểm — nền tảng của chất lượng và hương vị.','#ff8a7a',30658807],
+ ['Chọn lọc trái chín','CHERRY SELECTION','Loại trái xanh, trái chưa chín, trái hư và tạp chất.','#ffc857',7125686],
+ ['Phân loại bằng nước','FLOTATION SORTING','Trái nổi — lép, khô, khuyết tật — được tách ra theo tỷ trọng.','#bfe0f0',12088955],
+ ['Phơi khô tự nhiên','NATURAL DRYING','Phơi nắng, đảo đều, theo dõi độ ẩm để khô đồng đều.','#ffd28a',28227126],
+ ['Xay bóc vỏ','HULLING','Tách lớp vỏ khô, lộ ra hạt cà phê nhân xanh.','#c9d6c3',7125598],
+ ['Phân loại hạt','GRADING & SORTING','Theo kích thước, tỷ trọng, màu sắc. Loại hạt vỡ, đen, sâu.','#9cc5a1',17060529],
+ ['Rang cà phê','ROASTING','Nhiệt độ & thời gian kiểm soát — hạt nâu dần, hương thơm bừng lên.','#e8744a',4820818],
+ ['Đóng gói','PACKAGING','Làm nguội, kiểm tra, đóng túi để giữ trọn hương thơm.','#e9c79c',4820838],
+ ['Từ hạt đến tách','FROM BEAN TO CUP','Xay, pha — và hành trình hoàn thiện trong tách của bạn.','#fff4e6',15574407]];
+$('#track').innerHTML=STEPS.map(([vi,en,p,c,img],k)=>`<article class="sc" style="background:${c}"><div class="ph" style="background-image:url(${photo(img,700)})"><b>${String(k+1).padStart(2,'0')}</b></div><div class="tx"><h3>${vi}</h3><h5>${en}</h5><p>${p}</p></div></article>`).join('');
+$('#prev').onclick=()=>$('#track').scrollBy({left:-342,behavior:'smooth'});
+$('#next').onclick=()=>$('#track').scrollBy({left:342,behavior:'smooth'});
+
+/* ================= TỰ THIẾT KẾ TÚI: hạt 3D thật ================= */
+const OPT={origin:[['Đắk Lắk',0],['Cầu Đất',40000],['Sơn La',30000],['Gia Lai',-10000]],grind:[['Nguyên hạt',0],['Phin',0],['Pour-over',0],['Espresso',0]],size:[['250g',1],['500g',1.9],['1kg',3.6]]};
+const st={origin:0,grind:1,size:0,roast:60};
+document.querySelectorAll('.seg').forEach(seg=>{const k=seg.dataset.k;seg.innerHTML=OPT[k].map((o,i)=>`<button data-i="${i}" class="${i===st[k]?'on':''}">${o[0]}</button>`).join('');
+  seg.onclick=e=>{const b=e.target.closest('button');if(!b)return;st[k]=+b.dataset.i;[...seg.children].forEach(x=>x.classList.toggle('on',x===b));renderCfg()}});
+$('#roastR').oninput=e=>{st.roast=+e.target.value;renderCfg()};
+const roastVal=v=>v/100*1.5,roastName=v=>v<12?'Nhân xanh':v<45?'Rang sáng':v<75?'Rang vừa':'Rang đậm';
+function renderCfg(){const o=OPT.origin[st.origin][0],g=OPT.grind[st.grind][0],s=OPT.size[st.size][0];
+  $('#price').textContent=vnd(Math.round((175000+OPT.origin[st.origin][1])*OPT.size[st.size][1]/1000)*1000);
+  $('#label').innerHTML=`<small>ALPHA COFFEE</small><b>${o.toUpperCase()}</b><span>${roastName(st.roast)} · ${g} · ${s}</span>`}
+renderCfg();
+$('#addCfg').onclick=()=>addToCart(`${OPT.origin[st.origin][0]} · ${roastName(st.roast)} · ${OPT.size[st.size][0]}`);
+{
+  const c=$('#cfgGL'),r=createRenderer(c),s=new THREE.Scene();addEnvironment(r,s,.8);
+  const k=new THREE.DirectionalLight('#fff0d8',2.6);k.position.set(-2,3,3);s.add(k);
+  const cam=new THREE.PerspectiveCamera(30,1,.01,20);cam.position.set(0,1.1,3.3);cam.lookAt(0,-.1,0);autoResize(r,cam,c);
+  const mat=M.bean.material.clone(),U=roastable(mat);
+  const N=26,pile=new THREE.InstancedMesh(M.bean.geometry,mat,N),g=new THREE.Group();pile.frustumCulled=false;g.add(pile);s.add(g);
+  const d=new THREE.Object3D();
+  for(let i=0;i<N;i++){const a=i*2.39996,rr=Math.sqrt(i/N)*.75;d.position.set(Math.cos(a)*rr,.42-rr*.55+(i%3)*.03,Math.sin(a)*rr);d.rotation.set(1.2+((i*7)%5)*.3,i*1.3,((i*3)%4)*.4);d.scale.setScalar(i===0?.42:.3);d.updateMatrix();pile.setMatrixAt(i,d.matrix)}
+  let drag=false,lx=0,vy=0;c.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;c.setPointerCapture(e.pointerId)});
+  c.addEventListener('pointermove',e=>{if(drag){vy=(e.clientX-lx)*.01;lx=e.clientX;g.rotation.y+=vy}});c.addEventListener('pointerup',()=>drag=false);
+  const loop=()=>{U.uRoast.value=lerp(U.uRoast.value,roastVal(st.roast),.08);if(!drag){vy*=.94;g.rotation.y+=vy+.003}r.render(s,cam);requestAnimationFrame(loop)};
+  requestAnimationFrame(loop);
+}
+window.__ready=true;
+</script>
+</body>
+</html>

@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mẫu C — Interactive Roastery · Alpha Coffee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff4e6;--ink:#3b2314;--terra:#d9622b;--mint:#9cc5a1;--sun:#ffc857;--sky:#bfe0f0;--card:#fffaf2;--sh:6px 6px 0 var(--ink)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'Be Vietnam Pro',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.box{background:var(--card);border:3px solid var(--ink);border-radius:22px;box-shadow:var(--sh)}
+.btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border:3px solid var(--ink);border-radius:16px;font-weight:800;font-size:15px;background:var(--card);box-shadow:4px 4px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn.terra{background:var(--terra);color:#fff}
+.btn.sun{background:var(--sun)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+header{max-width:1320px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:20px 28px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;letter-spacing:-.02em}
+.logo i{width:34px;height:34px;border-radius:50%;background:var(--terra);border:3px solid var(--ink);display:grid;place-items:center}
+nav{display:flex;gap:8px}
+nav a{text-decoration:none;color:var(--ink);font-weight:700;font-size:14px;padding:8px 14px;border-radius:12px}
+nav a:hover{background:#ffe2c2}
+.cart{font-weight:800;padding:10px 16px}
+.cart b{background:var(--ink);color:var(--sun);border-radius:9px;padding:1px 8px;margin-left:4px}
+
+.hero{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:.8fr 1.2fr;gap:36px;padding:20px 28px 70px;align-items:center}
+.pill{display:inline-block;background:var(--mint);border:3px solid var(--ink);border-radius:30px;padding:6px 14px;font-weight:800;font-size:12.5px;letter-spacing:.06em}
+.hero h1{font-size:clamp(40px,5.2vw,76px);line-height:1;font-weight:900;letter-spacing:-.035em;margin:20px 0}
+.hero h1 span{background:var(--sun);padding:0 10px;border:3px solid var(--ink);border-radius:14px;display:inline-block;transform:rotate(-2deg)}
+.hero h1 em{font-style:normal;color:var(--terra)}
+.hero p{font-size:17px;line-height:1.65;max-width:440px;font-weight:500}
+.how{margin-top:26px;display:grid;gap:10px}
+.how div{display:flex;gap:12px;align-items:center;font-weight:600;font-size:14.5px}
+.how b{width:30px;height:30px;flex:none;border-radius:10px;border:3px solid var(--ink);display:grid;place-items:center;background:var(--card);font-size:13px}
+.lab{position:relative;padding:14px}
+canvas{display:block;width:100%;border-radius:14px;background:linear-gradient(#cfe8f3,#fdf1de 70%);touch-action:manipulation;cursor:pointer}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 4px 2px}
+.levels{display:flex;gap:8px}
+.levels button{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;padding:8px 12px;border:3px solid var(--ink);border-radius:12px;font-weight:700;font-size:13px;background:var(--card)}
+.levels button i{width:14px;height:18px;border-radius:50%;border:2px solid var(--ink)}
+.levels button.on{background:var(--ink);color:var(--card)}
+.counter{font-weight:800;font-size:14px}
+.result{position:absolute;right:30px;top:30px;width:290px;padding:18px;transform:scale(.6) rotate(6deg);opacity:0;pointer-events:none;transition:.45s cubic-bezier(.3,1.6,.5,1)}
+.result.show{transform:none;opacity:1;pointer-events:auto}
+.result h4{font-size:12px;letter-spacing:.12em;font-weight:800;color:var(--terra)}
+.result h3{font-size:22px;font-weight:900;margin:6px 0 4px;letter-spacing:-.02em}
+.result p{font-size:13.5px;line-height:1.55;margin-bottom:14px}
+.result .row{display:flex;gap:8px;flex-wrap:wrap}
+.result .btn{padding:10px 14px;font-size:13px}
+
+.steps{padding:70px 0 90px;background:var(--ink);color:var(--card);overflow:hidden}
+.steps .head{max-width:1320px;margin:0 auto 36px;padding:0 28px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.steps h2{font-size:clamp(34px,4.4vw,58px);font-weight:900;letter-spacing:-.03em;line-height:1}
+.steps h2 em{font-style:normal;color:var(--sun)}
+.arrows{display:flex;gap:10px}
+.arrows .btn{background:var(--card);color:var(--ink);box-shadow:4px 4px 0 #000}
+.track{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 28px 26px;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.sc{flex:0 0 330px;scroll-snap-align:start;color:var(--ink);border:3px solid #000;border-radius:24px;padding:24px;min-height:360px;display:flex;flex-direction:column;box-shadow:6px 6px 0 #000;position:relative;overflow:hidden}
+.sc .n{font-size:64px;font-weight:900;line-height:1;letter-spacing:-.05em}
+.sc h3{font-size:24px;font-weight:900;margin-top:auto;letter-spacing:-.02em}
+.sc h5{font-size:12px;font-weight:800;letter-spacing:.14em;opacity:.7;margin:2px 0 10px}
+.sc p{font-size:14px;line-height:1.55;font-weight:500}
+.sc svg{position:absolute;right:-10px;top:-10px;width:150px;height:150px;opacity:.9}
+
+.cfg{max-width:1320px;margin:0 auto;padding:90px 28px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.cfg .prev{padding:30px;display:grid;place-items:center;background:#ffe2c2;min-height:520px;position:relative}
+.cfg .prev svg{width:min(320px,80%);transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.cfg .prev.pop svg{transform:rotate(-4deg) scale(1.04)}
+.cfg h2{font-size:clamp(32px,4vw,52px);font-weight:900;letter-spacing:-.03em;line-height:1.02;margin-bottom:24px}
+.cfg h2 em{font-style:normal;color:var(--terra)}
+.opt{margin-bottom:20px}
+.opt label{display:block;font-weight:800;font-size:13px;letter-spacing:.1em;margin-bottom:10px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{all:unset;cursor:pointer;padding:10px 14px;border:3px solid var(--ink);border-radius:12px;font-weight:700;font-size:14px;background:var(--card)}
+.seg button.on{background:var(--ink);color:var(--card)}
+input[type=range]{width:100%;appearance:none;height:14px;border-radius:10px;border:3px solid var(--ink);background:linear-gradient(90deg,#c9a35a,#8a5a32,#3b2314)}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:28px;height:28px;border-radius:50%;background:var(--sun);border:3px solid var(--ink)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--sun);border:3px solid var(--ink)}
+.rlab{display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-top:6px}
+.total{display:flex;justify-content:space-between;align-items:center;margin-top:28px;padding-top:22px;border-top:3px dashed var(--ink)}
+.total b{font-size:34px;font-weight:900;letter-spacing:-.03em}
+footer{background:var(--terra);color:#fff;text-align:center;padding:46px 20px;font-weight:900;font-size:clamp(18px,2.4vw,28px);letter-spacing:-.01em;border-top:3px solid var(--ink)}
+footer small{display:block;font-weight:500;font-size:14px;margin-top:8px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,140%);background:var(--sun);border:3px solid var(--ink);box-shadow:var(--sh);border-radius:16px;padding:14px 20px;font-weight:800;z-index:99;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.toast.show{transform:translate(-50%,0)}
+@media (max-width:960px){
+  nav{display:none}
+  .hero,.cfg{grid-template-columns:1fr}
+  .result{position:static;width:auto;margin-top:14px;display:none}
+  .result.show{display:block}
+  .sc{flex-basis:78vw}
+  .cfg .prev{min-height:340px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><i><svg width="14" height="18" viewBox="-10 -13 20 26"><ellipse rx="8" ry="11" fill="#fff4e6"/><path d="M0 -10 C 4 -4, -4 4, 0 10" stroke="#3b2314" stroke-width="2.4" fill="none"/></svg></i>ALPHA COFFEE</div>
+  <nav><a href="#lab">Xưởng rang</a><a href="#steps">9 bước</a><a href="#cfg">Tự chọn túi</a><a href="#">Định kỳ</a></nav>
+  <button class="btn cart" id="cartBtn">Giỏ <b id="cc">0</b></button>
+</header>
+
+<section class="hero" id="lab">
+  <div>
+    <span class="pill">FROM CHERRY TO CUP</span>
+    <h1>Tự tay <span>thu hoạch</span> & <em>rang</em> mẻ cà phê của bạn.</h1>
+    <p>Chạm vào từng trái chín trên cành, xem chúng rơi vào máy rang, chọn mức rang — và chúng tôi gợi ý túi cà phê hợp với bạn.</p>
+    <div class="how">
+      <div><b>1</b>Chạm trái chín (hoặc bấm “Rung cành”)</div>
+      <div><b>2</b>Chọn mức rang: Sáng · Vừa · Đậm</div>
+      <div><b>3</b>Bấm “Rang ngay” và nhận gợi ý</div>
+    </div>
+  </div>
+  <div class="box lab">
+    <canvas id="cv" width="1000" height="640" aria-label="Mô phỏng thu hoạch và rang cà phê"></canvas>
+    <div class="hud">
+      <div class="levels" id="levels"></div>
+      <span class="counter" id="counter">0 / 12 trái trong máy</span>
+      <div style="display:flex;gap:8px"><button class="btn sun" id="shake">Rung cành</button><button class="btn terra" id="roast" disabled>Rang ngay</button></div>
+    </div>
+    <div class="box result" id="result"></div>
+  </div>
+</section>
+
+<section class="steps" id="steps">
+  <div class="head"><h2>9 bước từ <em>trái chín</em><br>đến tách cà phê.</h2><div class="arrows"><button class="btn" id="prev">←</button><button class="btn" id="next">→</button></div></div>
+  <div class="track" id="track"></div>
+</section>
+
+<section class="cfg" id="cfg">
+  <div class="box prev" id="prev2"></div>
+  <div>
+    <h2>Thiết kế <em>túi cà phê</em> của riêng bạn.</h2>
+    <div class="opt"><label>VÙNG TRỒNG</label><div class="seg" data-k="origin"></div></div>
+    <div class="opt"><label>MỨC RANG</label><input type="range" min="0" max="100" value="55" id="roastR"><div class="rlab"><span>Sáng · chua thanh</span><span>Vừa · cân bằng</span><span>Đậm · đắng sâu</span></div></div>
+    <div class="opt"><label>CÁCH XAY</label><div class="seg" data-k="grind"></div></div>
+    <div class="opt"><label>KHỐI LƯỢNG</label><div class="seg" data-k="size"></div></div>
+    <div class="total"><div><div style="font-weight:700;font-size:13px">TỔNG</div><b id="price">0đ</b></div><button class="btn terra" id="addCfg">Thêm vào giỏ</button></div>
+  </div>
+</section>
+
+<footer>FROM CHERRY TO CUP — A JOURNEY OF QUALITY.<small>Từ trái cà phê đến tách cà phê – Hành trình tạo nên chất lượng.</small></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const lerp=(a,b,t)=>a+(b-a)*t,clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const mix=(a,b,t)=>a.map((v,i)=>Math.round(lerp(v,b[i],t)));
+const vnd=v=>v.toLocaleString('vi-VN')+'đ';
+let cartN=0;
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),1800)}
+function addToCart(name){$('#cc').textContent=++cartN;toast('Đã thêm: '+name)}
+
+/* ================= CANVAS LAB ================= */
+const cv=$('#cv'),ctx=cv.getContext('2d');
+const W=1000,H=640,DPR=Math.min(2,devicePixelRatio||1);
+cv.width=W*DPR;cv.height=H*DPR;ctx.scale(DPR,DPR);
+const INK='#3b2314';
+const LEVELS=[{k:'light',vi:'Sáng',c:[201,150,82],t:196,rec:'Arabica Washed — Sơn La',why:'Rang sáng giữ vị chua thanh, hương cam và trà.'},
+              {k:'medium',vi:'Vừa',c:[138,86,46],t:210,rec:'Arabica Natural — Cầu Đất',why:'Rang vừa cân bằng giữa vị ngọt trái cây và cacao.'},
+              {k:'dark',vi:'Đậm',c:[64,36,20],t:224,rec:'Robusta Honey — Đắk Lắk',why:'Rang đậm cho thân dày, socola đen — hợp pha phin.'}];
+let level=1;
+$('#levels').innerHTML=LEVELS.map((l,i)=>`<button data-i="${i}" class="${i===1?'on':''}"><i style="background:rgb(${l.c})"></i>${l.vi}</button>`).join('');
+$('#levels').onclick=e=>{const b=e.target.closest('button');if(!b||roasting)return;level=+b.dataset.i;[...$('#levels').children].forEach(x=>x.classList.toggle('on',x===b))};
+
+const FUN={l:[300,330,470,430],r:[700,330,530,430]};
+const DRUM={x:500,y:528,r:92};
+const POS=[[350,150],[372,160],[356,176],[420,132],[440,142],[428,160],[500,148],[520,156],[506,172],[575,134],[596,144],[582,162]];
+let cherries,beans,roasting=false,roastT=0,roastDone=false,flash=[],smoke=[];
+function reset(){
+  cherries=POS.map(([x,y],i)=>({x,y,hx:x,hy:y,vx:0,vy:0,s:'hang',delay:0,ph:Math.random()*6,unripe:i===4}));
+  beans=[];roasting=false;roastT=0;roastDone=false;$('#result').classList.remove('show');updHud();
+}
+function updHud(){$('#counter').textContent=`${beans.length} / ${POS.length} trái trong máy`;$('#roast').disabled=beans.length<5||roasting||roastDone}
+reset();
+
+function drop(c,delay=0){if(c.s!=='hang')return;c.s='wait';c.delay=delay;c.vx=(Math.random()-.5)*120;c.vy=-60}
+function toCanvas(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H]}
+cv.addEventListener('pointerdown',e=>{const[x,y]=toCanvas(e);let best=null,bd=30;cherries.forEach(c=>{const d=Math.hypot(c.x-x,c.y-y);if(c.s==='hang'&&d<bd){bd=d;best=c}});if(best)drop(best)});
+$('#shake').onclick=()=>{if(roastDone)reset();shakeT=.6;cherries.forEach((c,i)=>drop(c,.05+i*.07))};
+let shakeT=0;
+$('#roast').onclick=()=>{roasting=true;roastT=0;updHud()};
+
+function collideSeg(c,[x1,y1,x2,y2],r){
+  const dx=x2-x1,dy=y2-y1,t=clamp(((c.x-x1)*dx+(c.y-y1)*dy)/(dx*dx+dy*dy));
+  const px=x1+dx*t,py=y1+dy*t,ex=c.x-px,ey=c.y-py,d=Math.hypot(ex,ey);
+  if(d<r&&d>0){const nx=ex/d,ny=ey/d;c.x=px+nx*r;c.y=py+ny*r;const vn=c.vx*nx+c.vy*ny;if(vn<0){c.vx-=1.4*vn*nx;c.vy-=1.4*vn*ny;c.vx*=.92;c.vy*=.92}}
+}
+
+function step(dt,tm){
+  cherries.forEach(c=>{
+    if(c.s==='wait'){c.delay-=dt;if(c.delay<=0)c.s='fall'}
+    if(c.s!=='fall')return;
+    const SUB=8,h=dt/SUB;               // sub-steps: tránh trái rơi nhanh "xuyên" qua thành phễu
+    for(let k=0;k<SUB&&c.s==='fall';k++){
+      c.vy=Math.min(c.vy+1600*h,900);c.x+=c.vx*h;c.y+=c.vy*h;
+      collideSeg(c,FUN.l,13);collideSeg(c,FUN.r,13);
+      if(c.y>436&&c.x>462&&c.x<538){c.s='in';flash.push({x:500,y:440,t:0});
+        beans.push({a:Math.random()*6.28,rad:20+Math.random()*48,rot:Math.random()*6,c:[176,186,124],unripe:c.unripe});updHud()}
+      if(c.y>H-16){c.y=H-16;c.vy*=-.3;c.vx*=.8}
+    }
+  });
+  if(roasting){roastT+=dt/3.6;const L=LEVELS[level];
+    beans.forEach(b=>{b.c=roastT<.45?mix([176,186,124],[214,170,96],roastT/.45):mix([214,170,96],L.c,clamp((roastT-.45)/.55))});
+    if(Math.random()<.5)smoke.push({x:668,y:258,r:8,t:0,vx:(Math.random()-.5)*20});
+    if(Math.abs(roastT-.62)<.01)flash.push({x:500,y:420,t:0,txt:'FIRST CRACK!'});
+    if(roastT>=1){roasting=false;roastDone=true;showResult();updHud()}
+  }
+  smoke.forEach(s=>{s.t+=dt;s.y-=40*dt;s.x+=s.vx*dt;s.r+=14*dt});smoke=smoke.filter(s=>s.t<2.2);
+  flash.forEach(f=>f.t+=dt);flash=flash.filter(f=>f.t<(f.txt?1.2:.4));
+  shakeT=Math.max(0,shakeT-dt);
+}
+
+function rr(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r)}
+function draw(tm){
+  ctx.clearRect(0,0,W,H);
+  // sun + hills
+  ctx.fillStyle='#ffc857';ctx.beginPath();ctx.arc(880,90,46,0,7);ctx.fill();ctx.lineWidth=4;ctx.strokeStyle=INK;ctx.stroke();
+  ctx.fillStyle='#b9d9a2';ctx.beginPath();ctx.moveTo(0,560);ctx.quadraticCurveTo(220,470,460,560);ctx.lineTo(0,640);ctx.fill();
+  ctx.fillStyle='#9cc5a1';ctx.beginPath();ctx.moveTo(560,580);ctx.quadraticCurveTo(820,480,1000,560);ctx.lineTo(1000,640);ctx.lineTo(560,640);ctx.fill();
+  ctx.fillStyle='#e9c79c';ctx.fillRect(0,610,W,30);ctx.beginPath();ctx.moveTo(0,610);ctx.lineTo(W,610);ctx.stroke();
+  // branch
+  const sw=Math.sin(tm*1.2)*2+(shakeT>0?Math.sin(tm*60)*6*shakeT:0);
+  ctx.save();ctx.translate(0,sw);
+  ctx.lineCap='round';ctx.strokeStyle=INK;ctx.lineWidth=18;ctx.beginPath();ctx.moveTo(180,96);ctx.bezierCurveTo(330,70,480,130,640,100);ctx.quadraticCurveTo(720,88,800,110);ctx.stroke();
+  ctx.strokeStyle='#8a5a32';ctx.lineWidth=11;ctx.stroke();
+  [[240,92,-.4],[300,84,.5],[390,98,-.6],[470,112,.4],[550,108,-.5],[640,96,.5],[720,98,-.3]].forEach(([x,y,r],k)=>{ctx.save();ctx.translate(x,y);ctx.rotate(r+(k%2?Math.PI:0));
+    ctx.fillStyle=k%2?'#5e9a5a':'#77b36d';ctx.lineWidth=3.5;ctx.strokeStyle=INK;ctx.beginPath();ctx.moveTo(0,0);ctx.bezierCurveTo(18,-22,60,-22,82,0);ctx.bezierCurveTo(60,22,18,22,0,0);ctx.fill();ctx.stroke();
+    ctx.beginPath();ctx.moveTo(6,0);ctx.lineTo(74,0);ctx.lineWidth=2;ctx.stroke();ctx.restore()});
+  ctx.restore();
+  // chimney + smoke
+  rr(650,240,38,150,6);ctx.fillStyle='#7b6a60';ctx.fill();ctx.lineWidth=4;ctx.stroke();
+  smoke.forEach(s=>{ctx.globalAlpha=(1-s.t/2.2)*.5;ctx.fillStyle='#d8d0c8';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,7);ctx.fill()});ctx.globalAlpha=1;
+  // funnel
+  ctx.fillStyle='#ffd28a';ctx.beginPath();ctx.moveTo(290,322);ctx.lineTo(710,322);ctx.lineTo(540,440);ctx.lineTo(460,440);ctx.closePath();ctx.fill();ctx.lineWidth=4;ctx.strokeStyle=INK;ctx.stroke();
+  ctx.fillStyle='#fff0d4';ctx.beginPath();ctx.moveTo(312,330);ctx.lineTo(688,330);ctx.lineTo(530,432);ctx.lineTo(470,432);ctx.closePath();ctx.fill();
+  ctx.fillStyle=INK;ctx.font='800 15px "Be Vietnam Pro"';ctx.textAlign='center';ctx.fillText('PHỄU NẠP · SƠ CHẾ',500,360);
+  // roaster body
+  rr(330,440,340,170,18);ctx.fillStyle='#e8744a';ctx.fill();ctx.stroke();
+  rr(350,470,70,50,10);ctx.fillStyle=INK;ctx.fill();
+  const L=LEVELS[level],temp=Math.round(roasting||roastDone?lerp(150,L.t,roasting?roastT:1):25);
+  ctx.fillStyle='#ffc857';ctx.font='900 22px "Be Vietnam Pro"';ctx.fillText(temp+'°',385,503);
+  // flame
+  const fl=roasting?1.25:.7;ctx.save();ctx.translate(500,628);ctx.scale(1+Math.sin(tm*18)*.05,fl*(1+Math.sin(tm*13)*.12));
+  ctx.fillStyle='#ff8c3b';ctx.beginPath();ctx.moveTo(-60,0);ctx.quadraticCurveTo(-40,-36,-20,0);ctx.quadraticCurveTo(0,-50,20,0);ctx.quadraticCurveTo(40,-36,60,0);ctx.fill();ctx.lineWidth=3;ctx.stroke();ctx.restore();
+  // drum
+  ctx.fillStyle='#4a3b33';ctx.beginPath();ctx.arc(DRUM.x,DRUM.y,DRUM.r,0,7);ctx.fill();ctx.lineWidth=5;ctx.strokeStyle=INK;ctx.stroke();
+  ctx.fillStyle='#21160f';ctx.beginPath();ctx.arc(DRUM.x,DRUM.y,DRUM.r-18,0,7);ctx.fill();
+  const spin=roasting?tm*4.5:tm*.6;
+  ctx.save();ctx.translate(DRUM.x,DRUM.y);ctx.rotate(spin);ctx.strokeStyle='#5a4a40';ctx.lineWidth=3;for(let k=0;k<4;k++){ctx.rotate(Math.PI/2);ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(DRUM.r-20,0);ctx.stroke()}ctx.restore();
+  beans.forEach(b=>{const a=b.a+spin;const x=DRUM.x+Math.cos(a)*b.rad*.95,y=DRUM.y+Math.sin(a)*b.rad*.95;
+    ctx.save();ctx.translate(x,y);ctx.rotate(b.rot+spin*2);ctx.fillStyle=`rgb(${b.c})`;ctx.beginPath();ctx.ellipse(0,0,11,8,0,0,7);ctx.fill();ctx.lineWidth=2.2;ctx.strokeStyle=INK;ctx.stroke();
+    ctx.beginPath();ctx.moveTo(-9,0);ctx.bezierCurveTo(-3,-4,3,4,9,0);ctx.lineWidth=1.8;ctx.stroke();ctx.restore()});
+  ctx.lineWidth=4;ctx.strokeStyle='rgba(255,255,255,.18)';ctx.beginPath();ctx.arc(DRUM.x,DRUM.y,DRUM.r-26,-2.4,-1.6);ctx.stroke();
+  // cherries
+  cherries.forEach(c=>{if(c.s==='in')return;let x=c.x,y=c.y;
+    if(c.s==='hang'||c.s==='wait'){x=c.hx+Math.sin(tm*1.4+c.ph)*1.5;y=c.hy+sw+Math.cos(tm*1.7+c.ph)*1.5;c.x=x;c.y=y;
+      ctx.strokeStyle=INK;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x,y-12);ctx.lineTo(x+2,y-24);ctx.stroke()}
+    ctx.fillStyle=c.unripe?'#8cb04a':'#d23a2b';ctx.beginPath();ctx.arc(x,y,13,0,7);ctx.fill();ctx.lineWidth=3;ctx.strokeStyle=INK;ctx.stroke();
+    ctx.fillStyle='rgba(255,255,255,.6)';ctx.beginPath();ctx.arc(x-4,y-4,3.5,0,7);ctx.fill()});
+  // flashes
+  flash.forEach(f=>{if(f.txt){ctx.save();ctx.globalAlpha=1-f.t/1.2;ctx.translate(f.x,f.y-f.t*40);ctx.rotate(-.06);ctx.font='900 30px "Be Vietnam Pro"';ctx.lineWidth=6;ctx.strokeStyle=INK;ctx.strokeText(f.txt,0,0);ctx.fillStyle='#ffc857';ctx.fillText(f.txt,0,0);ctx.restore();return}
+    ctx.globalAlpha=1-f.t/.4;ctx.strokeStyle='#ffc857';ctx.lineWidth=4;ctx.beginPath();ctx.arc(f.x,f.y,10+f.t*80,0,7);ctx.stroke();ctx.globalAlpha=1});
+  // hint
+  if(beans.length===0&&cherries.every(c=>c.s==='hang')){ctx.fillStyle=INK;ctx.font='800 17px "Be Vietnam Pro"';ctx.fillText('👆 Chạm vào trái chín để thu hoạch',500,250)}
+  if(roasting){rr(330,280,340,14,7);ctx.fillStyle='#fff';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle=INK;ctx.stroke();rr(330,280,340*roastT,14,7);ctx.fillStyle=`rgb(${mix([176,186,124],L.c,roastT)})`;ctx.fill()}
+}
+let last=performance.now();
+function loop(now){const dt=Math.min(.033,(now-last)/1000);last=now;step(dt,now/1000);draw(now/1000);requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+
+function showResult(){const L=LEVELS[level];const r=$('#result');
+  r.innerHTML=`<h4>MẺ RANG HOÀN TẤT · ${L.t}°C</h4><h3>${L.rec}</h3><p>${L.why} Mẻ của bạn có ${beans.length} hạt${beans.some(b=>b.unripe)?' — có 1 trái xanh lọt vào, đó là lý do chúng tôi chọn lọc thủ công!':'.'}</p>
+  <div class="row"><button class="btn terra" id="rAdd">Thêm vào giỏ</button><button class="btn" id="rAgain">Thu hoạch lại</button></div>`;
+  r.classList.add('show');$('#rAdd').onclick=()=>addToCart(L.rec);$('#rAgain').onclick=reset}
+
+/* ================= 9 STEPS ================= */
+const STEPS=[['Thu hoạch','HARVESTING','Hái đúng thời điểm — nền tảng của chất lượng và hương vị.','#ff8a7a'],
+ ['Chọn lọc trái chín','CHERRY SELECTION','Loại trái xanh, trái chưa chín, trái hư và tạp chất.','#ffc857'],
+ ['Phân loại bằng nước','FLOTATION SORTING','Trái nổi — lép, khô, khuyết tật — được tách ra theo tỷ trọng.','#bfe0f0'],
+ ['Phơi khô tự nhiên','NATURAL DRYING','Phơi nắng, đảo đều, theo dõi độ ẩm để khô đồng đều.','#ffd28a'],
+ ['Xay bóc vỏ','HULLING','Tách lớp vỏ khô, lộ ra hạt cà phê nhân xanh.','#c9d6c3'],
+ ['Phân loại hạt','GRADING & SORTING','Theo kích thước, tỷ trọng, màu sắc. Loại hạt vỡ, đen, sâu.','#9cc5a1'],
+ ['Rang cà phê','ROASTING','Nhiệt độ & thời gian kiểm soát — hạt nâu dần, hương thơm bừng lên.','#e8744a'],
+ ['Đóng gói','PACKAGING','Làm nguội, kiểm tra, đóng túi để giữ trọn hương thơm.','#e9c79c'],
+ ['Từ hạt đến tách','FROM BEAN TO CUP','Xay, pha — và hành trình hoàn thiện trong tách của bạn.','#fff4e6']];
+const ICON=k=>{const g=['<circle cx="60" cy="70" r="22" fill="#d23a2b" stroke="#3b2314" stroke-width="5"/><circle cx="95" cy="80" r="22" fill="#d23a2b" stroke="#3b2314" stroke-width="5"/>',
+ '<rect x="30" y="60" width="90" height="50" rx="10" fill="#fffaf2" stroke="#3b2314" stroke-width="5"/><circle cx="60" cy="58" r="16" fill="#d23a2b" stroke="#3b2314" stroke-width="5"/><circle cx="92" cy="58" r="16" fill="#8cb04a" stroke="#3b2314" stroke-width="5"/>',
+ '<path d="M20 70 Q 45 55 70 70 T 120 70 L120 130 L20 130Z" fill="#6fb3d6" stroke="#3b2314" stroke-width="5"/><circle cx="75" cy="62" r="16" fill="#a0523c" stroke="#3b2314" stroke-width="5"/>',
+ '<circle cx="75" cy="70" r="30" fill="#ffc857" stroke="#3b2314" stroke-width="5"/>',
+ '<rect x="45" y="40" width="60" height="80" rx="10" fill="#fffaf2" stroke="#3b2314" stroke-width="5"/><circle cx="75" cy="80" r="16" fill="none" stroke="#3b2314" stroke-width="5" stroke-dasharray="6 6"/>',
+ '<path d="M25 60 L125 60 M25 95 L125 95" stroke="#3b2314" stroke-width="7" stroke-dasharray="3 10" stroke-linecap="round"/>',
+ '<circle cx="75" cy="75" r="40" fill="#4a3b33" stroke="#3b2314" stroke-width="5"/><ellipse cx="75" cy="75" rx="14" ry="10" fill="#8a5a32" stroke="#3b2314" stroke-width="4"/>',
+ '<path d="M45 40 L105 40 L112 125 L38 125Z" fill="#c89b6d" stroke="#3b2314" stroke-width="5" stroke-linejoin="round"/><rect x="55" y="75" width="40" height="30" fill="#fffaf2" stroke="#3b2314" stroke-width="4"/>',
+ '<path d="M35 60 L115 60 Q112 120 75 122 Q38 120 35 60Z" fill="#fffaf2" stroke="#3b2314" stroke-width="5" stroke-linejoin="round"/><ellipse cx="75" cy="61" rx="38" ry="7" fill="#5a3820"/>'][k];return `<svg viewBox="0 0 150 150">${g}</svg>`};
+$('#track').innerHTML=STEPS.map(([vi,en,p,c],k)=>`<article class="sc" style="background:${c}">${ICON(k)}<div class="n">${String(k+1).padStart(2,'0')}</div><h3>${vi}</h3><h5>${en}</h5><p>${p}</p></article>`).join('');
+$('#prev').onclick=()=>$('#track').scrollBy({left:-352,behavior:'smooth'});
+$('#next').onclick=()=>$('#track').scrollBy({left:352,behavior:'smooth'});
+
+/* ================= CONFIGURATOR ================= */
+const OPT={origin:[['Đắk Lắk',0],['Cầu Đất',40000],['Sơn La',30000],['Gia Lai',-10000]],
+ grind:[['Nguyên hạt',0],['Phin',0],['Pour-over',0],['Espresso',0]],
+ size:[['250g',1],['500g',1.9],['1kg',3.6]]};
+const st={origin:0,grind:1,size:0,roast:55};
+document.querySelectorAll('.seg').forEach(seg=>{const k=seg.dataset.k;seg.innerHTML=OPT[k].map((o,i)=>`<button data-i="${i}" class="${i===st[k]?'on':''}">${o[0]}</button>`).join('');
+  seg.onclick=e=>{const b=e.target.closest('button');if(!b)return;st[k]=+b.dataset.i;[...seg.children].forEach(x=>x.classList.toggle('on',x===b));renderCfg()}});
+$('#roastR').oninput=e=>{st.roast=+e.target.value;renderCfg()};
+const roastName=v=>v<34?'Rang sáng':v<67?'Rang vừa':'Rang đậm';
+function renderCfg(){
+  const rc=st.roast<50?mix([201,150,82],[138,86,46],st.roast/50):mix([138,86,46],[52,30,16],(st.roast-50)/50);
+  const o=OPT.origin[st.origin][0],g=OPT.grind[st.grind][0],s=OPT.size[st.size][0];
+  const price=Math.round((175000+OPT.origin[st.origin][1])*OPT.size[st.size][1]/1000)*1000;
+  $('#price').textContent=vnd(price);
+  const beans=[0,1,2,3,4].map(i=>`<g transform="translate(${118+i*16} 312) rotate(${i*30})"><ellipse rx="9" ry="6.5" fill="rgb(${rc})" stroke="#3b2314" stroke-width="2"/></g>`).join('');
+  $('#prev2').innerHTML=`<svg viewBox="0 0 400 460"><ellipse cx="200" cy="440" rx="130" ry="12" fill="#3b2314" opacity=".18"/>
+   <path d="M90 70 L310 70 L330 420 Q200 440 70 420 Z" fill="#c89b6d" stroke="#3b2314" stroke-width="5" stroke-linejoin="round"/>
+   <path d="M90 70 L104 40 L296 40 L310 70" fill="#b4875a" stroke="#3b2314" stroke-width="5" stroke-linejoin="round"/>
+   <circle cx="200" cy="110" r="12" fill="none" stroke="#3b2314" stroke-width="4"/>
+   <rect x="110" y="150" width="180" height="200" rx="12" fill="#fffaf2" stroke="#3b2314" stroke-width="4"/>
+   <rect x="110" y="150" width="180" height="40" rx="12" fill="rgb(${rc})" stroke="#3b2314" stroke-width="4"/>
+   <text x="200" y="177" text-anchor="middle" font-family="Be Vietnam Pro" font-weight="900" font-size="17" fill="#fffaf2">ALPHA COFFEE</text>
+   <text x="200" y="226" text-anchor="middle" font-family="Be Vietnam Pro" font-weight="900" font-size="26" fill="#3b2314">${o.toUpperCase()}</text>
+   <text x="200" y="254" text-anchor="middle" font-family="Be Vietnam Pro" font-weight="700" font-size="15" fill="#d9622b">${roastName(st.roast)}</text>
+   <text x="200" y="280" text-anchor="middle" font-family="Be Vietnam Pro" font-weight="600" font-size="13" fill="#3b2314">${g} · ${s}</text>
+   ${beans}
+   <text x="200" y="400" text-anchor="middle" font-family="Be Vietnam Pro" font-weight="800" font-size="11" fill="#3b2314" letter-spacing="2">FROM CHERRY TO CUP</text></svg>`;
+  const p=$('#prev2');p.classList.remove('pop');void p.offsetWidth;p.classList.add('pop');setTimeout(()=>p.classList.remove('pop'),250);
+}
+renderCfg();
+$('#addCfg').onclick=()=>addToCart(`${OPT.origin[st.origin][0]} · ${roastName(st.roast)} · ${OPT.size[st.size][0]}`);
+$('#cartBtn').onclick=()=>toast(`Giỏ hàng có ${cartN} sản phẩm`);
+</script>
+</body>
+</html>
